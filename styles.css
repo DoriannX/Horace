@@ -64,7 +64,9 @@ h1,h2,h3,h4,h5{font-family:var(--font-display); font-weight:500; margin:0; lette
 .nav .end{justify-self:end; display:flex; align-items:center; gap:var(--space-sm)}
 .nav .end .mono{font-family:var(--font-mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--cream); opacity:.55}
 .nav .end .open-dot{display:inline-flex; align-items:center; gap:8px}
-.nav .end .open-dot::before{content:""; width:8px; height:8px; border-radius:50%; background:#7ed957; box-shadow:0 0 8px rgba(126,217,87,.5); animation:pulse 2.5s var(--ease) infinite}
+.nav .end .open-dot::before{content:""; width:8px; height:8px; border-radius:50%; background:#9aa1ab}
+.nav .end .open-dot.is-open::before{background:#7ed957; box-shadow:0 0 8px rgba(126,217,87,.5); animation:pulse 2.5s var(--ease) infinite}
+.nav .end .open-dot.is-closed::before{background:#c0392b; box-shadow:0 0 8px rgba(192,57,43,.5)}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
 .burger{display:none; background:none; border:none; cursor:pointer; padding:6px}
 .burger svg{width:24px; height:24px; color:var(--cream)}
