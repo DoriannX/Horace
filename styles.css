@@ -373,3 +373,60 @@ h1,h2,h3,h4,h5{font-family:var(--font-display); font-weight:500; margin:0; lette
 .evol .mono{display:block; margin-bottom:var(--space-lg); font-family:var(--font-mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--text-muted)}
 .menu-section.cream .ms-head .row{border-bottom-color:var(--navy)}
 .menu-section.cream .ms-head .desc{color:var(--navy)}
+
+/* ─── EVENTS ─── */
+/* events cinematic cards */
+.events{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--space-lg)}
+@media (max-width:900px){.events{grid-template-columns:1fr 1fr; gap:var(--space-md)}}
+@media (max-width:560px){.events{grid-template-columns:1fr}}
+.evcard{position:relative; aspect-ratio:3/4; overflow:hidden; background:var(--navy); border-radius:var(--radius-sm); transition:transform var(--dur) var(--ease)}
+.evcard:hover{transform:translateY(-4px)}
+.evcard img{width:100%; height:100%; object-fit:cover; filter:brightness(.55) saturate(.9)}
+.evcard::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(15,26,48,.15) 30%, rgba(15,26,48,.9) 100%)}
+.evcard .body{position:absolute; left:0; right:0; bottom:0; z-index:2; padding:var(--space-lg)}
+.evcard .date{display:inline-flex; align-items:baseline; gap:8px; color:var(--cream); font-family:var(--font-display); margin-bottom:var(--space-md)}
+.evcard .date b{font-size:48px; line-height:.9; font-weight:600}
+.evcard .date em{font-style:italic; font-weight:400; font-size:18px; opacity:.85}
+.evcard h4{font-family:var(--font-display); font-style:italic; font-weight:500; font-size:1.5rem; color:var(--cream); line-height:1.2; margin-bottom:6px}
+.evcard .cat{font-family:var(--font-mono); font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--cream); opacity:.75}
+.evcard .pin{position:absolute; top:var(--space-md); right:var(--space-md); z-index:2; width:12px; height:12px; border-radius:50%; background:var(--red); box-shadow:0 0 12px rgba(200,40,28,.6)}
+
+/* privatisation split */
+.priv{max-width:var(--max-w); margin:0 auto; padding:0 32px; display:grid; grid-template-columns:1fr 1fr; gap:var(--space-2xl); align-items:center}
+.priv-photo{position:relative; aspect-ratio:4/5; overflow:hidden}
+.priv-photo img{width:100%; height:100%; object-fit:cover}
+.priv-photo .pin{position:absolute; bottom:var(--space-md); left:var(--space-md); right:var(--space-md); background:var(--cream); padding:var(--space-md); color:var(--navy)}
+.priv-photo .pin b{font-family:var(--font-display); font-style:italic; font-weight:500; font-size:1.2rem; display:block}
+.priv-photo .pin em{font-style:normal; font-family:var(--font-mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--text-muted)}
+.priv-copy h3{font-family:var(--font-display); font-weight:500; font-size:clamp(1.75rem,2.5vw + .5rem,2.75rem); line-height:1.1; margin-bottom:var(--space-md); color:var(--cream)}
+.priv-copy h3 em{font-style:italic; font-weight:400}
+.priv-copy p{margin:0 0 var(--space-md); color:rgba(244,236,220,.88); max-width:38em; line-height:1.7}
+.stats{display:grid; grid-template-columns:1fr 1fr 1fr; gap:var(--space-md); margin:var(--space-lg) 0; padding:var(--space-md) 0; border-top:1px solid rgba(244,236,220,.18); border-bottom:1px solid rgba(244,236,220,.18)}
+.stats div{font-family:var(--font-mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:rgba(244,236,220,.65)}
+.stats div b{display:block; font-family:var(--font-display); font-style:italic; font-weight:500; font-size:1.875rem; color:var(--cream); letter-spacing:0; text-transform:none; margin-top:4px}
+@media (max-width:840px){.priv{grid-template-columns:1fr; gap:var(--space-lg)}}
+
+/* form */
+.form-wrap{max-width:680px; margin:0 auto; padding:0 32px}
+.form-grid{display:grid; grid-template-columns:1fr 1fr; gap:var(--space-md)}
+.form-grid .full{grid-column:1/-1}
+.field{display:flex; flex-direction:column; gap:6px}
+.field label{font-family:var(--font-mono); font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--cream); opacity:.75}
+.field label .req{color:var(--red); margin-left:4px}
+.field input, .field select, .field textarea{background:rgba(244,236,220,.06); color:var(--cream); border:1.5px solid rgba(244,236,220,.3); border-radius:var(--radius-sm); padding:14px 16px; font:400 15px/1.4 var(--font-body); transition:all var(--dur) var(--ease)}
+.field textarea{min-height:120px; resize:vertical; font-family:var(--font-body)}
+.field input:focus, .field select:focus, .field textarea:focus{outline:none; border-color:var(--cream); background:rgba(244,236,220,.1)}
+.field input::placeholder, .field textarea::placeholder{color:rgba(244,236,220,.35)}
+.form-submit{display:flex; justify-content:space-between; gap:var(--space-md); align-items:center; flex-wrap:wrap; margin-top:var(--space-md)}
+.form-submit .mono{color:rgba(244,236,220,.55); font-family:var(--font-mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase}
+@media (max-width:560px){.form-grid{grid-template-columns:1fr}}
+
+/* quotes */
+.quotes{max-width:var(--max-w); margin:0 auto; padding:0 32px; display:grid; grid-template-columns:1fr 1fr; gap:var(--space-xl)}
+.quotes .quote{padding:var(--space-lg) 0; border-top:1px solid rgba(27,40,69,.18)}
+.quotes .quote p{font-family:var(--font-display); font-style:italic; font-weight:400; font-size:clamp(1.125rem,1vw + .65rem,1.4rem); line-height:1.45; color:var(--navy); margin:0 0 var(--space-md); max-width:32em}
+.quotes .quote p::before, .quotes .quote p::after{color:var(--red); font-size:1.2em}
+.quotes .quote p::before{content:"\201C"; margin-right:.1em}
+.quotes .quote p::after{content:"\201D"}
+.quotes .quote .who{font-family:var(--font-mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--text-muted)}
+@media (max-width:840px){.quotes{grid-template-columns:1fr; gap:var(--space-md)}}
