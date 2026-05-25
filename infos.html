@@ -50,7 +50,7 @@
 @media (max-width:480px){.access-grid{grid-template-columns:1fr}}
 
 /* contact (cream block for contrast) */
-.contact-grid{max-width:var(--max-w); margin:0 auto; padding:0 32px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:var(--space-lg)}
+.contact-grid{max-width:var(--max-w); margin:0 auto; padding:0 32px; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:var(--space-lg)}
 .contact-card{padding:var(--space-md); border:1.5px solid var(--navy); transition:all var(--dur) var(--ease); background:var(--cream)}
 .contact-card:hover{background:var(--cream-warm)}
 .contact-card .lab{font-family:var(--font-mono); font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--text-muted); margin-bottom:var(--space-xs)}
@@ -113,6 +113,7 @@
       <p style="font-family:var(--font-display); font-style:italic; color:var(--cream); font-size:1.05rem">Premier arrivé, premier servi. Le week-end, mieux vaut arriver tôt — surtout pour le brunch du dimanche.</p>
       <div style="display:flex; gap:var(--space-sm); margin-top:var(--space-lg); flex-wrap:wrap">
         <a class="btn btn-line" href="https://maps.google.com/?q=40+rue+Poquelin+Molière+Bordeaux">Itinéraire Google →</a>
+        <a class="btn btn-line" href="tel:+33556900193">Appeler · 05 56 90 01 93</a>
       </div>
     </div>
     <div class="addr">
@@ -165,6 +166,12 @@
   </div>
   <div class="contact-grid">
     <div class="contact-card">
+      <div class="lab">— Téléphone</div>
+      <h4>Nous appeler</h4>
+      <p style="color:var(--text-muted); margin-bottom:var(--space-sm); font-size:.92rem">Privatisations, allergènes urgents, demandes spéciales.</p>
+      <a href="tel:+33556900193">05 56 90 01 93</a>
+    </div>
+    <div class="contact-card">
       <div class="lab">— Email</div>
       <h4>Pour toute demande</h4>
       <p style="color:var(--text-muted); margin-bottom:var(--space-sm); font-size:.92rem">Privatisations, presse, partenariats, allergènes spécifiques.</p>
@@ -211,7 +218,7 @@
       <div class="foot-brand"><div class="bm">HORACE</div><div class="tagline">café · cuisine · canons</div><p style="margin-top:var(--space-md); max-width:32ch">Bistro contemporain à Bordeaux.</p></div>
       <div><h5>Pages</h5><a href="index.html">Accueil</a><br><a href="carte.html">Carte</a><br><a href="evenements.html">Événements</a><br><a href="infos.html">Infos</a></div>
       <div><h5>Suivre</h5><a href="https://instagram.com/horace.cafe">Instagram</a><br><a href="https://facebook.com/horace.cafe">Facebook</a><br><a href="mailto:bonjour@horace-cafe.fr">bonjour@horace-cafe.fr</a></div>
-      <div><h5>Adresse</h5>40, r. Poquelin Molière<br>33000 Bordeaux<br>Pas de réservations</div>
+      <div><h5>Adresse</h5>40, r. Poquelin Molière<br>33000 Bordeaux<br><a href="tel:+33556900193">05 56 90 01 93</a><br>Pas de réservations</div>
     </div>
     <div class="foot-bottom"><span>© HORACE 2026</span><span>Mentions légales</span></div>
   </div>
