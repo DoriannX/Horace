@@ -50,7 +50,7 @@
 @media (max-width:480px){.access-grid{grid-template-columns:1fr}}
 
 /* contact (cream block for contrast) */
-.contact-grid{max-width:var(--max-w); margin:0 auto; padding:0 32px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:var(--space-lg)}
+.contact-grid{max-width:var(--max-w); margin:0 auto; padding:0 32px; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:var(--space-lg)}
 .contact-card{padding:var(--space-md); border:1.5px solid var(--navy); transition:all var(--dur) var(--ease); background:var(--cream)}
 .contact-card:hover{background:var(--cream-warm)}
 .contact-card .lab{font-family:var(--font-mono); font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--text-muted); margin-bottom:var(--space-xs)}
@@ -164,6 +164,12 @@
     </div>
   </div>
   <div class="contact-grid">
+    <div class="contact-card">
+      <div class="lab">— Téléphone</div>
+      <h4>Nous appeler</h4>
+      <p style="color:var(--text-muted); margin-bottom:var(--space-sm); font-size:.92rem">Privatisations, allergènes urgents, demandes spéciales.</p>
+      <a href="tel:+33556900193">05 56 90 01 93</a>
+    </div>
     <div class="contact-card">
       <div class="lab">— Email</div>
       <h4>Pour toute demande</h4>
