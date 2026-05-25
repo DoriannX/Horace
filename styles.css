@@ -489,3 +489,26 @@ h1,h2,h3,h4,h5{font-family:var(--font-display); font-weight:500; margin:0; lette
 .contact-card p{color:var(--text-muted); margin-bottom:var(--space-sm); font-size:.92rem}
 /* standalone display-italic note (seating/availability) */
 .resa-note{font-family:var(--font-display); font-style:italic; color:var(--cream); font-size:1.05rem}
+
+/* CONSENT (tarteaucitron) — themed to navy/cream/red, useExternalCss:true */
+#tarteaucitronRoot *{font-family:var(--font-body)}
+#tarteaucitronAlertBig,
+#tarteaucitron,
+#tarteaucitron .tarteaucitronBorder,
+#tarteaucitronServices{background:var(--navy-deep) !important; color:var(--cream) !important}
+#tarteaucitronAlertBig{box-shadow:0 -8px 32px rgba(0,0,0,.4)}
+#tarteaucitronRoot #tarteaucitronAlertBig #tarteaucitronDisclaimerAlert,
+#tarteaucitronRoot #tarteaucitronAlertBig #tarteaucitronDisclaimerAlert *{color:var(--cream) !important}
+#tarteaucitron .tarteaucitronH1,#tarteaucitron .tarteaucitronH2,#tarteaucitron .tarteaucitronH3{color:var(--cream) !important}
+/* accept = red primary */
+#tarteaucitronPersonalize2,
+#tarteaucitronRoot #tarteaucitronAlertBig #tarteaucitronPersonalize2,
+.tarteaucitronAllow{background:var(--red) !important; border-color:var(--red) !important; color:var(--cream) !important}
+#tarteaucitronPersonalize2:hover,.tarteaucitronAllow:hover{background:var(--red-dark) !important}
+/* refuse / customize = cream outline on navy */
+#tarteaucitronAllDenied2,
+#tarteaucitronCloseAlert,
+.tarteaucitronDeny{background:transparent !important; border:1.5px solid rgba(244,236,220,.5) !important; color:var(--cream) !important}
+#tarteaucitronAllDenied2:hover,.tarteaucitronDeny:hover{border-color:var(--cream) !important; background:rgba(244,236,220,.06) !important}
+/* monospace small-caps labels, matching .foot-bottom */
+#tarteaucitron .tarteaucitronName .tarteaucitronH2,#tarteaucitronServices .tarteaucitronTitle button{font-family:var(--font-mono)}
