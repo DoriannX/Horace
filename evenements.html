@@ -5,9 +5,6 @@
 <title>Événements &amp; privatisations · HORACE · Bordeaux</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Dégustations, soirées, brunchs spéciaux et privatisations chez HORACE.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 
 </head>
@@ -188,7 +185,7 @@
       <div><h5>Suivre</h5><a href="https://instagram.com/horace.cafe">Instagram</a><br><a href="https://facebook.com/horace.cafe">Facebook</a><br><a href="mailto:bonjour@horace-cafe.fr">bonjour@horace-cafe.fr</a></div>
       <div><h5>Adresse</h5>40, r. Poquelin Molière<br>33000 Bordeaux<br><a href="tel:+33556900193">05 56 90 01 93</a><br>Pas de réservations</div>
     </div>
-    <div class="foot-bottom"><span>© HORACE 2026</span><span>Mentions légales</span></div>
+    <div class="foot-bottom"><span>© HORACE 2026</span><span><a href="mentions.html">Mentions légales</a> · <a href="#" class="js-cookies">Gérer les cookies</a></span></div>
   </div>
 </footer>
 
@@ -197,5 +194,8 @@
 document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('links').classList.remove('open')));
 document.querySelector('.form-wrap')?.addEventListener('submit',e=>{const b=e.target.querySelector('button[type="submit"]');setTimeout(()=>{if(b){b.disabled=true;b.textContent='Envoi…';}},0);});
 </script>
+
+<script src="assets/vendor/tarteaucitron/tarteaucitron.js"></script>
+<script src="assets/js/consent.js"></script>
 </body>
 </html>

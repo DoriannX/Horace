@@ -6,9 +6,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="HORACE, bistro contemporain à Bordeaux. On cuisine au marché, la carte change chaque semaine, la cave est nature. 40 rue Poquelin Molière. Pas de réservations.">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -308,7 +305,7 @@
     </div>
     <div class="foot-bottom">
       <span>© HORACE 2026 · café · cuisine · canons</span>
-      <span>Mentions légales · Cookies</span>
+      <span><a href="mentions.html">Mentions légales</a> · <a href="#" class="js-cookies">Gérer les cookies</a></span>
     </div>
   </div>
 </footer>
@@ -324,5 +321,7 @@ document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>
 }));
 </script>
 
+<script src="assets/vendor/tarteaucitron/tarteaucitron.js"></script>
+<script src="assets/js/consent.js"></script>
 </body>
 </html>
