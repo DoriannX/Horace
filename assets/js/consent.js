@@ -28,4 +28,8 @@ tarteaucitron.init({
 /* Google Maps embed (infos.html, div.googlemapsembed) — requires consent */
 (tarteaucitron.job = tarteaucitron.job || []).push("googlemapsembed");
 
-/* Footer "Gérer les cookies" link → reopen the panel (all pages). Added in T4. */
+/* Footer "Gérer les cookies" → reopen the consent panel (delegated, every page) */
+document.addEventListener("click", function (e) {
+  var link = e.target.closest(".js-cookies");
+  if (link) { e.preventDefault(); tarteaucitron.userInterface.openPanel(); }
+});
