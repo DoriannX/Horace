@@ -144,18 +144,20 @@
       <div class="right"><p>Réponse sous 48 heures. Pour les demandes urgentes, écrivez directement à bonjour@horace-cafe.fr</p></div>
     </div>
   </div>
-  <form class="form-wrap" onsubmit="event.preventDefault(); alert('Maquette · formulaire non actif. En production : Netlify Forms vers bonjour@horace-cafe.fr')">
+  <form class="form-wrap" name="privatisation" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/merci.html">
+    <input type="hidden" name="form-name" value="privatisation">
+    <p hidden><label>Ne remplissez pas ce champ : <input name="bot-field"></label></p>
     <div class="form-grid">
-      <div class="field"><label>Nom <span class="req">*</span></label><input type="text" required placeholder="Prénom &amp; nom"></div>
-      <div class="field"><label>Email <span class="req">*</span></label><input type="email" required placeholder="vous@exemple.fr"></div>
-      <div class="field"><label>Téléphone</label><input type="tel" placeholder="06 .."></div>
-      <div class="field"><label>Date souhaitée <span class="req">*</span></label><input type="date" required></div>
-      <div class="field"><label>Type d'événement</label><select><option>Cocktail privé</option><option>Dîner assis</option><option>Brunch privatisé</option><option>Anniversaire</option><option>Lancement presse</option><option>Autre</option></select></div>
-      <div class="field"><label>Nombre de pers. <span class="req">*</span></label><input type="number" required placeholder="ex : 24" min="2"></div>
-      <div class="field full"><label>Message</label><textarea placeholder="Quelques mots sur votre projet, contraintes, envies..."></textarea></div>
+      <div class="field"><label>Nom <span class="req">*</span></label><input type="text" name="nom" required placeholder="Prénom &amp; nom"></div>
+      <div class="field"><label>Email <span class="req">*</span></label><input type="email" name="email" required placeholder="vous@exemple.fr"></div>
+      <div class="field"><label>Téléphone</label><input type="tel" name="telephone" placeholder="06 .."></div>
+      <div class="field"><label>Date souhaitée <span class="req">*</span></label><input type="date" name="date" required></div>
+      <div class="field"><label>Type d'événement</label><select name="type-evenement"><option>Cocktail privé</option><option>Dîner assis</option><option>Brunch privatisé</option><option>Anniversaire</option><option>Lancement presse</option><option>Autre</option></select></div>
+      <div class="field"><label>Nombre de pers. <span class="req">*</span></label><input type="number" name="nombre-personnes" required placeholder="ex : 24" min="2"></div>
+      <div class="field full"><label>Message</label><textarea name="message" placeholder="Quelques mots sur votre projet, contraintes, envies..."></textarea></div>
     </div>
     <div class="form-submit">
-      <span class="mono">Maquette · formulaire actif via Netlify Forms en production.</span>
+      <span class="mono">Réponse sous 48 h ouvrées.</span>
       <button type="submit" class="btn btn-primary">Envoyer la demande</button>
     </div>
   </form>
@@ -193,6 +195,7 @@
 <script defer src="status.js"></script>
 <script>
 document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('links').classList.remove('open')));
+document.querySelector('.form-wrap')?.addEventListener('submit',e=>{const b=e.target.querySelector('button[type="submit"]');setTimeout(()=>{if(b){b.disabled=true;b.textContent='Envoi…';}},0);});
 </script>
 </body>
 </html>
