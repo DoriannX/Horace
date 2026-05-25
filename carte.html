@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>La carte — HORACE · Bordeaux</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="La carte de HORACE, semaine du 18 mai. Brunch, plats carni & végé, desserts, boissons, cave naturelle.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+<style>
+/* sticky anchor bar */
+.anchor{position:sticky; top:0; z-index:50; background:rgba(15,26,48,.92); backdrop-filter:blur(12px); border-bottom:1px solid rgba(244,236,220,.12); padding:14px 0}
+.anchor-inner{max-width:var(--max-w); margin:0 auto; padding:0 32px; display:flex; gap:var(--space-lg); overflow-x:auto; align-items:center; scrollbar-width:none}
+.anchor-inner::-webkit-scrollbar{display:none}
+.anchor a{font:500 11px/1 var(--font-body); letter-spacing:.18em; text-transform:uppercase; color:var(--cream); opacity:.7; white-space:nowrap; padding:6px 0; border-bottom:1.5px solid transparent; transition:all var(--dur) var(--ease)}
+.anchor a:hover, .anchor a.active{opacity:1; border-bottom-color:var(--red)}
+.anchor .lab{font-family:var(--font-mono); font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--cream); opacity:.45; margin-right:auto}
+@media (max-width:640px){.anchor .lab{display:none}}
+
+/* menu */
+.menu-section{padding:var(--space-3xl) 0; border-bottom:1px solid rgba(244,236,220,.1)}
+.menu-section.tint{background:#15203A}
+.menu-section.cream{background:var(--cream); color:var(--text); border-bottom:none}
+.menu-section.cream h2, .menu-section.cream h3{color:var(--navy)}
+.menu-section.cream .dish-name, .menu-section.cream .dish-price{color:var(--navy)}
+.menu-section.cream .dish-desc{color:var(--text-muted)}
+.menu-section.cream .dish{border-bottom-color:rgba(27,40,69,.25)}
+.menu-section.cream .ms-meta{color:var(--text-muted)}
+
+.ms-head{max-width:var(--max-w); margin:0 auto var(--space-xl); padding:0 32px}
+.ms-head .row{display:flex; justify-content:space-between; align-items:end; gap:var(--space-md); flex-wrap:wrap; padding-bottom:18px; border-bottom:1px solid currentColor}
+.ms-head h2{font-family:var(--font-display); font-weight:500; font-size:clamp(2rem,4vw + .5rem,4rem); line-height:.95; letter-spacing:-.02em; color:var(--cream)}
+.ms-head h2 em{font-style:italic; font-weight:400}
+.ms-meta{font-family:var(--font-mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--text-invert-mute)}
+.ms-head .desc{font-family:var(--font-display); font-style:italic; font-weight:400; font-size:1.15rem; color:var(--cream); opacity:.85; margin:var(--space-md) 0 0; max-width:42em}
+
+.mgrid{max-width:var(--max-w); margin:0 auto; padding:0 32px; display:grid; grid-template-columns:1fr 1fr; gap:var(--space-2xl) var(--space-xl)}
+@media (max-width:840px){.mgrid{grid-template-columns:1fr; gap:var(--space-lg)}}
+
+.dish{display:grid; grid-template-columns:1fr auto; column-gap:var(--space-md); align-items:baseline; padding:var(--space-sm) 0; border-bottom:1px dotted rgba(244,236,220,.25)}
+.dish-name{font-family:var(--font-display); font-style:italic; font-weight:500; font-size:clamp(1.2rem,1vw + .7rem,1.5rem); line-height:1.15; color:var(--cream)}
+.dish-name .tag{display:inline-block; vertical-align:middle; margin-left:.4em; background:var(--sage); color:var(--cream); font-family:var(--font-body); font-style:normal; font-size:10px; padding:3px 8px; border-radius:var(--radius-pill); letter-spacing:.08em; text-transform:uppercase; font-weight:500}
+.dish-price{font-family:var(--font-body); font-weight:500; font-size:1rem; color:var(--cream); font-variant-numeric:tabular-nums}
+.dish-desc{grid-column:1/-1; margin-top:6px; font-size:.92rem; color:rgba(244,236,220,.7); max-width:42em; line-height:1.55}
+
+/* brunch formule */
+.formule{max-width:var(--max-w); margin:0 auto var(--space-xl); padding:var(--space-lg); background:rgba(244,236,220,.06); border:1px solid rgba(244,236,220,.25); display:grid; grid-template-columns:1fr auto; gap:var(--space-md); align-items:center}
+.formule h3{font-family:var(--font-display); font-style:italic; font-weight:500; font-size:1.5rem; color:var(--cream); margin-bottom:6px}
+.formule p{margin:0; color:rgba(244,236,220,.8); font-size:.95rem; line-height:1.5}
+.formule .price{font-family:var(--font-display); font-weight:600; font-size:2.5rem; color:var(--cream); font-variant-numeric:tabular-nums}
+
+/* evolutive */
+.evol{padding:var(--space-2xl) 0; background:var(--cream); color:var(--text); text-align:center}
+.evol p{font-family:var(--font-display); font-style:italic; font-size:clamp(1.25rem,2vw + .25rem,1.75rem); line-height:1.4; color:var(--navy); max-width:36em; margin:0 auto var(--space-md)}
+.evol .mono{display:block; margin-bottom:var(--space-lg); font-family:var(--font-mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--text-muted)}
+</style>
+</head>
+<body>
+
+<nav class="nav solid" id="topnav">
+  <a class="bm" href="index.html" aria-label="HORACE">HORACE</a>
+  <div class="links" id="links">
+    <a href="carte.html" class="active">Carte</a>
+    <a href="evenements.html">Événements</a>
+    <a href="infos.html">Infos</a>
+  </div>
+  <div class="end">
+    <span class="open-dot"><span>Ouvert · 14h22</span></span>
+    <button class="burger" aria-label="Menu" onclick="document.getElementById('links').classList.toggle('open')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="page-hero">
+  <div class="bg"><img src="assets/photos/plat-cabillaud.png" alt=""></div>
+  <div class="page-hero-inner">
+    <div class="eyebrow"><span class="dot"></span>Carte · semaine du 18 mai · n°07</div>
+    <h1><em>La</em> carte<br>du moment.</h1>
+    <p class="lede">Carte évolutive au fil des saisons et des marchés. On l'écrit le lundi, on la cuisine la semaine.</p>
+  </div>
+</section>
+
+<!-- ANCHORS -->
+<nav class="anchor" aria-label="Sections">
+  <div class="anchor-inner">
+    <span class="lab">Aller à →</span>
+    <a href="#brunch">Brunch</a>
+    <a href="#entrees">Entrées</a>
+    <a href="#plats">Plats</a>
+    <a href="#desserts">Desserts</a>
+    <a href="#boissons">Boissons</a>
+    <a href="#cave">Cave</a>
+  </div>
+</nav>
+
+<!-- BRUNCH -->
+<section class="menu-section" id="brunch">
+  <div class="ms-head">
+    <div class="row">
+      <h2>Brunch <em>· du dimanche</em></h2>
+      <div class="ms-meta">Dimanche · 9h30 → 14h30</div>
+    </div>
+    <p class="desc">Formule complète ou plat seul. Servi exclusivement le dimanche — arriver tôt, pas de réservations.</p>
+  </div>
+  <div class="formule">
+    <div>
+      <h3>Formule complète</h3>
+      <p>Plat carni ou végé · dessert · boisson chaude · boisson froide. Servi à table.</p>
+    </div>
+    <div class="price">26€</div>
+  </div>
+  <div class="mgrid">
+    <article class="dish"><div class="dish-name">Carni</div><div class="dish-price">17€</div><div class="dish-desc">Bacon, œufs mollets, crémeux parmesan, bun maison, crumble salé, cébette.</div></article>
+    <article class="dish"><div class="dish-name">Végé <span class="tag">végé</span></div><div class="dish-price">17€</div><div class="dish-desc">Féta au piment d'Espelette, œufs mollets, crémeux parmesan, bun maison, crumble salé, cébette.</div></article>
+    <article class="dish"><div class="dish-name">Croque madame à la truffe</div><div class="dish-price">14€</div><div class="dish-desc">Pain brioché maison, béchamel maison, jambon blanc à la truffe, œuf miroir.</div></article>
+    <article class="dish"><div class="dish-name">Œuf parfait, asperges</div><div class="dish-price">15€</div><div class="dish-desc">Asperges vertes du moment, œuf parfait, micro-pousses, vinaigrette herbacée.</div></article>
+  </div>
+</section>
+
+<!-- ENTRÉES -->
+<section class="menu-section tint" id="entrees">
+  <div class="ms-head"><div class="row"><h2>Entrées</h2><div class="ms-meta">Servies 12h → 14h30</div></div></div>
+  <div class="mgrid">
+    <article class="dish"><div class="dish-name">Œuf du jour</div><div class="dish-price">9€</div><div class="dish-desc">Œuf bio, garniture du moment, condiment maison.</div></article>
+    <article class="dish"><div class="dish-name">Entrée des chef(fe)s</div><div class="dish-price">11€</div><div class="dish-desc">L'inspiration du marché — demandez en salle.</div></article>
+    <article class="dish"><div class="dish-name">Velouté printanier <span class="tag">végé</span></div><div class="dish-price">8€</div><div class="dish-desc">Petits pois, menthe fraîche, huile de basilic, croûtons de pain noir.</div></article>
+    <article class="dish"><div class="dish-name">Carpaccio de bœuf</div><div class="dish-price">12€</div><div class="dish-desc">Bœuf maturé, copeaux de parmesan 24 mois, roquette, huile d'olive Toscane.</div></article>
+  </div>
+</section>
+
+<!-- PLATS -->
+<section class="menu-section" id="plats">
+  <div class="ms-head">
+    <div class="row"><h2>Plats <em>· carni &amp; végé</em></h2><div class="ms-meta">Service midi · 12h → 14h30</div></div>
+    <p class="desc">Cinq plats. Ce qu'on cuisine cette semaine, écrit lundi matin avec les arrivages.</p>
+  </div>
+  <div class="mgrid">
+    <article class="dish"><div class="dish-name">Cabillaud, beurre d'herbes</div><div class="dish-price">19€</div><div class="dish-desc">Pommes vitelotte, sabayon citron, jus d'aneth, perles de pain noir.</div></article>
+    <article class="dish"><div class="dish-name">Demi magret de canard <span class="tag">igp</span></div><div class="dish-price">21€</div><div class="dish-desc">Betteraves rôties fumées, carottes fanes, réduction cerise &amp; balsamique, graines de courges torréfiées.</div></article>
+    <article class="dish"><div class="dish-name">Filet mignon de porc</div><div class="dish-price">19€</div><div class="dish-desc">Porc fermier, pleurotes grillées, polenta crémeuse à l'estragon.</div></article>
+    <article class="dish"><div class="dish-name">Raviole, ricotta aux herbes <span class="tag">végé</span></div><div class="dish-price">17€</div><div class="dish-desc">Beurre blanc pamplemousse, suprêmes de pamplemousse, fenouil &amp; courgettes à cru.</div></article>
+    <article class="dish"><div class="dish-name">Risotto à l'asperge blanche <span class="tag">végé</span></div><div class="dish-price">17€</div><div class="dish-desc">Carnaroli, asperges blanches du Sud-Ouest, parmesan, huile de roquette, citron confit.</div></article>
+  </div>
+</section>
+
+<!-- DESSERTS -->
+<section class="menu-section tint" id="desserts">
+  <div class="ms-head"><div class="row"><h2>Desserts</h2><div class="ms-meta">Servis toute la journée</div></div><p class="desc">Pâtisseries maison, faites le matin. Quantités limitées.</p></div>
+  <div class="mgrid">
+    <article class="dish"><div class="dish-name">Cheesecake caramel beurre salé</div><div class="dish-price">9€</div><div class="dish-desc">Biscuit sablé, caramel à la fleur de sel, fleurs comestibles bleuets.</div></article>
+    <article class="dish"><div class="dish-name">Carrot cake</div><div class="dish-price">7€</div><div class="dish-desc">Cream cheese, pistache, fleur de cassis.</div></article>
+    <article class="dish"><div class="dish-name">Moelleux pistache</div><div class="dish-price">7€</div><div class="dish-desc">Crème mascarpone vanille, éclats de pistache torréfiée.</div></article>
+    <article class="dish"><div class="dish-name">Pavlova du moment</div><div class="dish-price">8€</div><div class="dish-desc">Meringue craquante, fruits du marché, crème fouettée nature.</div></article>
+    <article class="dish"><div class="dish-name">Banoffee</div><div class="dish-price">8€</div><div class="dish-desc">Sablé breton, banane, caramel maison, crème fouettée vanille.</div></article>
+    <article class="dish"><div class="dish-name">Financier amande</div><div class="dish-price">3,50€</div><div class="dish-desc">Beurre noisette, poudre d'amandes, sirop d'érable.</div></article>
+  </div>
+</section>
+
+<!-- BOISSONS -->
+<section class="menu-section" id="boissons">
+  <div class="ms-head"><div class="row"><h2>Boissons</h2><div class="ms-meta">Café · Coutume Paris · grains tournants</div></div></div>
+  <div class="mgrid">
+    <article class="dish"><div class="dish-name">Espresso</div><div class="dish-price">2,20€</div><div class="dish-desc">Grain de spécialité, mouture du jour. Décaféiné disponible.</div></article>
+    <article class="dish"><div class="dish-name">Cappuccino · latte</div><div class="dish-price">4,20€</div><div class="dish-desc">Lait bio SVEP, latte art au pichet. Lait d'avoine en option (+0,50€).</div></article>
+    <article class="dish"><div class="dish-name">Chaï latte maison</div><div class="dish-price">5€</div><div class="dish-desc">Mélange d'épices maison (cardamome, gingembre, cannelle), lait chaud.</div></article>
+    <article class="dish"><div class="dish-name">Thé Mariage Frères</div><div class="dish-price">4,50€</div><div class="dish-desc">Sélection de 8 thés en vrac. Demandez la carte.</div></article>
+    <article class="dish"><div class="dish-name">Jus pressés du jour</div><div class="dish-price">5,50€</div><div class="dish-desc">Orange · pomme-gingembre · betterave-citron.</div></article>
+    <article class="dish"><div class="dish-name">Limonade artisanale</div><div class="dish-price">4,50€</div><div class="dish-desc">Limonade de Bordeaux, citron-basilic ou romarin.</div></article>
+  </div>
+</section>
+
+<!-- CAVE (cream block — contrast) -->
+<section class="menu-section cream" id="cave">
+  <div class="ms-head"><div class="row" style="border-bottom-color:var(--navy)"><h2 style="color:var(--navy)">La <em>cave</em></h2><div class="ms-meta">Vins naturels · bios · sélection courte</div></div><p class="desc" style="color:var(--navy)">Une cave courte de vignerons et vigneronnes choisis main par main. Au verre, à la bouteille.</p></div>
+  <div class="mgrid">
+    <article class="dish"><div class="dish-name">Domaine Mosse · Anjou blanc</div><div class="dish-price">6,50€ · 32€</div><div class="dish-desc">Chenin nature, Loire — vif, salin, droit.</div></article>
+    <article class="dish"><div class="dish-name">Clos Rougeard · Saumur-Champigny</div><div class="dish-price">8€ · 48€</div><div class="dish-desc">Cabernet franc, fruits noirs, tabac frais.</div></article>
+    <article class="dish"><div class="dish-name">Château Le Puy · Bordeaux nature</div><div class="dish-price">7€ · 38€</div><div class="dish-desc">Merlot &amp; cabernet bio, biodynamie, signature locale.</div></article>
+    <article class="dish"><div class="dish-name">Champagne Fleury · Brut nature</div><div class="dish-price">9€ · 55€</div><div class="dish-desc">Bulles fines, pinot noir biodynamie, dosage zéro.</div></article>
+    <article class="dish"><div class="dish-name">La Sorga · Pétillant naturel</div><div class="dish-price">6€ · 28€</div><div class="dish-desc">Languedoc, sans sulfites, glouglou facile.</div></article>
+    <article class="dish"><div class="dish-name">Demandez le sommelier</div><div class="dish-price">—</div><div class="dish-desc">Une trentaine de références en cave.</div></article>
+  </div>
+</section>
+
+<!-- EVOLUTIVE -->
+<section class="evol">
+  <p>« Notre carte change avec les saisons et les marchés. »</p>
+  <span class="mono">Dernière mise à jour · lundi 18 mai 2026 · 9h</span>
+  <a class="btn btn-primary" href="evenements.html#privatisation">Privatiser HORACE →</a>
+</section>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="bm">HORACE</div>
+        <div class="tagline">café · cuisine · canons</div>
+        <p style="margin-top:var(--space-md); max-width:32ch">Bistro contemporain à Bordeaux. Cuisine au marché, cave naturelle.</p>
+      </div>
+      <div><h5>Pages</h5><a href="index.html">Accueil</a><br><a href="carte.html">Carte</a><br><a href="evenements.html">Événements</a><br><a href="infos.html">Infos</a></div>
+      <div><h5>Suivre</h5><a href="https://instagram.com/horace.cafe">Instagram</a><br><a href="https://facebook.com/horace.cafe">Facebook</a><br><a href="mailto:bonjour@horace-cafe.fr">bonjour@horace-cafe.fr</a></div>
+      <div><h5>Adresse</h5>40, r. Poquelin Molière<br>33000 Bordeaux<br>Pas de réservations</div>
+    </div>
+    <div class="foot-bottom"><span>© HORACE 2026 — café · cuisine · canons</span><span>Mentions légales</span></div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>{
+  document.getElementById('links').classList.remove('open');
+}));
+const sections=['brunch','entrees','plats','desserts','boissons','cave'];
+const aLinks=document.querySelectorAll('.anchor a');
+window.addEventListener('scroll',()=>{
+  let act=''; for(const id of sections){const el=document.getElementById(id); if(el && el.getBoundingClientRect().top<180) act=id;}
+  aLinks.forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#'+act));
+});
+</script>
+</body>
+</html>

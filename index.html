@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>HORACE — café · cuisine · canons · Bordeaux</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="HORACE, bistro contemporain à Bordeaux. Cuisine de saison, cave naturelle, table accueillante. 40 rue Poquelin Molière. Pas de réservations.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --navy:#1B2845; --navy-deep:#0F1A30; --navy-soft:#2A3858;
+  --cream:#F4ECDC; --cream-warm:#E8DFC9; --cream-deep:#D9CDB0;
+  --red:#C8281C; --red-dark:#A11E14;
+  --wood:#A77C4A; --sage:#3D4A2A;
+  --text:#1A1A1A; --text-muted:#4A4A4A; --text-invert:#F4ECDC; --text-invert-mute:#B8B0A0;
+  --white:#fff;
+  --font-display:"Bodoni Moda",Georgia,serif;
+  --font-body:"Inter",-apple-system,BlinkMacSystemFont,sans-serif;
+  --font-mono:"JetBrains Mono","Courier New",monospace;
+  --space-2xs:4px; --space-xs:8px; --space-sm:16px; --space-md:24px;
+  --space-lg:40px; --space-xl:80px; --space-2xl:128px; --space-3xl:200px;
+  --radius-sm:4px; --radius-md:8px; --radius-pill:999px;
+  --max-w:1280px; --gutter:24px;
+  --ease:cubic-bezier(.4,0,.2,1); --dur:240ms;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--navy-deep); color:var(--text-invert);
+  font-family:var(--font-body); font-size:16px; line-height:1.65;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+img{max-width:100%; display:block}
+a{color:inherit; text-decoration:none}
+h1,h2,h3,h4,h5{font-family:var(--font-display); font-weight:500; margin:0; letter-spacing:-.01em; color:var(--cream)}
+
+.eyebrow{
+  font:500 11px/1.4 var(--font-body); letter-spacing:.24em;
+  text-transform:uppercase; color:var(--cream); opacity:.65;
+}
+.eyebrow .dot{display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--red); margin-right:.5em; vertical-align:middle}
+
+.btn{
+  display:inline-flex; align-items:center; gap:10px;
+  font:500 13px/1 var(--font-body); letter-spacing:.08em;
+  padding:16px 28px; border-radius:var(--radius-sm); border:none;
+  cursor:pointer; transition:all var(--dur) var(--ease); text-transform:uppercase;
+}
+.btn-primary{background:var(--red); color:var(--white)}
+.btn-primary:hover{background:var(--red-dark); transform:translateY(-1px)}
+.btn-line{
+  background:transparent; color:var(--cream);
+  border:1.5px solid rgba(244,236,220,.5); padding:14.5px 26px;
+}
+.btn-line:hover{border-color:var(--cream); background:rgba(244,236,220,.06)}
+.btn-ghost{
+  background:transparent; color:var(--cream); border-radius:0;
+  border-bottom:1.5px solid var(--cream); padding:8px 0;
+}
+.btn-ghost:hover{color:var(--red); border-bottom-color:var(--red)}
+
+/* ─── nav floating ─── */
+.nav{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  padding:22px 32px; display:grid; grid-template-columns:1fr auto 1fr;
+  align-items:center; gap:var(--space-md);
+  transition:all var(--dur) var(--ease);
+}
+.nav.scrolled{background:rgba(15,26,48,.65); backdrop-filter:blur(20px); padding:14px 32px}
+.nav .bm{
+  font-family:var(--font-display); font-weight:700; font-size:22px;
+  letter-spacing:.05em; color:var(--cream); display:inline-flex; align-items:center; gap:10px;
+}
+.nav .bm::before{
+  content:""; width:11px; height:11px; border-radius:50%; background:var(--red);
+  box-shadow:0 0 0 2px var(--navy-deep), 0 0 12px rgba(200,40,28,.5);
+}
+.nav .links{display:flex; gap:var(--space-lg); justify-content:center; align-items:center}
+.nav .links a{
+  font:500 12px/1 var(--font-body); letter-spacing:.18em;
+  text-transform:uppercase; color:var(--cream); opacity:.75; transition:all var(--dur) var(--ease);
+  border-bottom:1.5px solid transparent; padding:8px 2px;
+}
+.nav .links a:hover{opacity:1; border-bottom-color:var(--red)}
+.nav .end{justify-self:end; display:flex; align-items:center; gap:var(--space-sm)}
+.nav .end .mono{font-family:var(--font-mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--cream); opacity:.55}
+.nav .end .open-dot{display:inline-flex; align-items:center; gap:8px}
+.nav .end .open-dot::before{content:""; width:8px; height:8px; border-radius:50%; background:#7ed957; box-shadow:0 0 8px rgba(126,217,87,.5); animation:pulse 2.5s var(--ease) infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.burger{display:none; background:none; border:none; cursor:pointer; padding:6px}
+.burger svg{width:24px; height:24px; color:var(--cream)}
+
+@media (max-width:900px){
+  .nav{grid-template-columns:1fr auto; padding:18px 20px}
+  .nav .links{display:none}
+  .nav .end .mono{display:none}
+  .nav .end .open-dot span{display:none}
+  .burger{display:block}
+  .nav .links.open{
+    display:flex; flex-direction:column; gap:0;
+    position:fixed; inset:0; background:var(--navy-deep);
+    padding:120px var(--gutter) var(--space-xl); align-items:stretch; z-index:99;
+  }
+  .nav .links.open a{
+    font-family:var(--font-display); font-size:36px; font-style:italic;
+    letter-spacing:.01em; padding:18px 0; border-bottom:1px solid rgba(244,236,220,.12); opacity:1;
+  }
+}
+
+/* ─── HERO — cinematic full-bleed ─── */
+.hero{
+  position:relative; min-height:100vh; min-height:100svh; width:100%;
+  overflow:hidden; display:flex; align-items:center;
+  background:var(--navy-deep);
+}
+.hero-bg{
+  position:absolute; inset:0; z-index:0;
+}
+.hero-bg img{
+  width:100%; height:100%; object-fit:cover;
+  filter:brightness(.55) saturate(.95) contrast(1.05);
+}
+.hero-bg::after{
+  content:""; position:absolute; inset:0;
+  background:
+    linear-gradient(180deg, rgba(15,26,48,.4) 0%, rgba(15,26,48,0) 25%, rgba(15,26,48,0) 55%, rgba(15,26,48,.7) 88%, rgba(15,26,48,.95) 100%),
+    linear-gradient(90deg, rgba(15,26,48,.3) 0%, transparent 50%);
+}
+.hero-inner{
+  position:relative; z-index:2; width:100%;
+  max-width:980px; margin:0 auto;
+  padding:0 32px var(--space-2xl);
+  display:grid; grid-template-columns:1fr; gap:var(--space-2xl); text-align:center;
+}
+.hero-left .eyebrow{margin-bottom:var(--space-md)}
+.hero h1{
+  font-family:var(--font-display); font-weight:500;
+  font-size:clamp(3.5rem, 9vw + .5rem, 8rem); line-height:.92;
+  letter-spacing:-.025em; color:var(--cream);
+  margin-bottom:var(--space-lg);
+}
+.hero h1 em{font-style:italic; font-weight:400; color:var(--cream); opacity:.85}
+.hero h1 .dot{color:var(--red); font-style:normal}
+.hero-sub{
+  font-family:var(--font-display); font-style:italic; font-weight:400;
+  font-size:clamp(1.125rem,1vw + .55rem,1.45rem); line-height:1.5;
+  color:var(--cream); opacity:.85; max-width:32em; margin:0 auto var(--space-lg);
+}
+.hero-cta{display:flex; gap:var(--space-md); flex-wrap:wrap; align-items:center; justify-content:center}
+.hero-right{display:none}
+.hero-info{
+  background:rgba(15,26,48,.55); backdrop-filter:blur(8px);
+  padding:var(--space-md) var(--space-lg);
+  border:1px solid rgba(244,236,220,.18);
+  border-radius:var(--radius-sm);
+  font-family:var(--font-mono); font-size:11px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--cream); line-height:2;
+  min-width:260px;
+}
+.hero-info b{display:block; font-family:var(--font-display); font-style:italic; font-weight:500; font-size:17px; letter-spacing:.01em; text-transform:none; color:var(--cream); margin-top:2px; opacity:.92}
+.hero-info hr{border:none; border-top:1px solid rgba(244,236,220,.15); margin:10px 0}
+
+/* floating red ball — homage to the facade signature */
+.ballon{
+  position:absolute; z-index:3; width:90px; height:90px;
+  background:radial-gradient(circle at 32% 32%, #e54a3e, var(--red) 50%, var(--red-dark) 100%);
+  border-radius:50%;
+  box-shadow:
+    0 30px 60px rgba(200,40,28,.4),
+    0 0 0 1px rgba(0,0,0,.05) inset,
+    inset 10px 14px 22px rgba(255,255,255,.35),
+    inset -8px -10px 22px rgba(0,0,0,.25);
+}
+.ballon.b1{top:18vh; left:6vw; animation:bob 8s ease-in-out infinite}
+.ballon.b1::before{
+  content:""; position:absolute; top:-180px; left:50%; display:none;
+  width:1.5px; height:180px; background:linear-gradient(180deg, rgba(244,236,220,0) 0%, rgba(244,236,220,.5) 100%);
+  transform:translateX(-50%);
+}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(3deg)}}
+
+.scroll-cue{
+  position:absolute; bottom:30px; left:50%; transform:translateX(-50%); z-index:3;
+  font-family:var(--font-mono); font-size:10px; letter-spacing:.24em;
+  text-transform:uppercase; color:var(--cream); opacity:.55;
+  display:flex; flex-direction:column; align-items:center; gap:10px;
+}
+.scroll-cue::after{
+  content:""; width:1px; height:32px; background:var(--cream); opacity:.4;
+  animation:slide 2s ease-in-out infinite;
+}
+@keyframes slide{0%{transform:scaleY(.2); transform-origin:top}50%{transform:scaleY(1); transform-origin:top}51%{transform:scaleY(1); transform-origin:bottom}100%{transform:scaleY(.2); transform-origin:bottom}}
+
+@media (max-width:900px){
+  .hero-inner{grid-template-columns:1fr; padding:0 var(--gutter) var(--space-xl); gap:var(--space-lg)}
+  .ballon{width:62px; height:62px}
+  .ballon.b1{top:120px; left:24px}
+  .ballon.b1::before{display:none}
+  .scroll-cue{display:none}
+}
+
+/* ─── sections ─── */
+.section{padding:var(--space-3xl) 0; position:relative}
+.section.cream{background:var(--cream); color:var(--text)}
+.section.cream h1,.section.cream h2,.section.cream h3,.section.cream h4{color:var(--navy)}
+.section.cream .eyebrow{color:var(--navy)}
+.wrap{max-width:var(--max-w); margin:0 auto; padding:0 32px}
+@media (max-width:640px){.section{padding:var(--space-2xl) 0} .wrap{padding:0 var(--gutter)}}
+
+.sec-head{
+  display:grid; grid-template-columns:1fr 1fr; gap:var(--space-xl);
+  align-items:end; margin-bottom:var(--space-2xl);
+}
+.sec-head .left{}
+.sec-head .right{justify-self:end; max-width:28em; text-align:right}
+.sec-head h2{
+  font-family:var(--font-display); font-weight:500;
+  font-size:clamp(2.25rem,4vw + .5rem,4.5rem); line-height:.95;
+  letter-spacing:-.02em; margin-top:var(--space-sm);
+}
+.sec-head h2 em{font-style:italic; font-weight:400; opacity:.85}
+.sec-head .right p{
+  font-family:var(--font-display); font-style:italic; font-weight:400;
+  font-size:1.125rem; line-height:1.5; color:inherit; opacity:.85; margin:0;
+}
+@media (max-width:840px){
+  .sec-head{grid-template-columns:1fr; gap:var(--space-md)}
+  .sec-head .right{justify-self:start; text-align:left}
+}
+
+/* ─── 02 — intro split with portrait ─── */
+.intro{
+  display:grid; grid-template-columns:1fr 1fr; gap:var(--space-2xl); align-items:center;
+}
+.intro-text p{margin:0 0 var(--space-md); font-size:1.05rem; line-height:1.75; color:var(--text-invert); opacity:.88; max-width:38em}
+.intro-text .quote{
+  font-family:var(--font-display); font-style:italic; font-weight:400;
+  font-size:clamp(1.5rem,2vw + .5rem,2.25rem); line-height:1.25;
+  color:var(--cream); margin-bottom:var(--space-lg); padding-left:var(--space-md);
+  border-left:2px solid var(--red);
+}
+.intro-text .quote::before{content:"\201C"; color:var(--red); font-size:1.2em; line-height:.5; margin-right:.1em}
+.intro-text .quote::after{content:"\201D"; color:var(--red); font-size:1.2em; line-height:0}
+.intro-photo{position:relative}
+.intro-photo img{
+  width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:var(--radius-sm);
+}
+.intro-photo .num{
+  position:absolute; top:-32px; left:-12px; font-family:var(--font-display);
+  font-size:140px; font-style:italic; font-weight:400; color:var(--red); opacity:.85;
+  line-height:.85;
+}
+@media (max-width:840px){.intro{grid-template-columns:1fr; gap:var(--space-lg)}}
+
+/* ─── 03 — carte photo-led ─── */
+.carte-photos{
+  display:grid; grid-template-columns:repeat(12,1fr); gap:var(--space-md);
+}
+.dish-card{
+  position:relative; overflow:hidden;
+  background:var(--cream); border:1px solid transparent;
+  border-radius:var(--radius-sm); transition:all var(--dur) var(--ease);
+}
+.dish-card:hover{transform:translateY(-4px); box-shadow:0 12px 36px rgba(0,0,0,.25)}
+.dish-card img{width:100%; aspect-ratio:1/1; object-fit:cover; transition:transform 600ms var(--ease)}
+.dish-card:hover img{transform:scale(1.04)}
+.dish-card .pad{padding:var(--space-md) var(--space-md) var(--space-lg)}
+.dish-card .row{display:flex; justify-content:space-between; align-items:baseline; gap:var(--space-sm); margin-bottom:6px}
+.dish-card h4{
+  font-family:var(--font-display); font-style:italic; font-weight:500; font-size:1.35rem;
+  color:var(--navy); line-height:1.2;
+}
+.dish-card .price{font-family:var(--font-body); font-weight:500; color:var(--navy); font-variant-numeric:tabular-nums}
+.dish-card p{margin:0; font-size:.88rem; color:var(--text-muted); line-height:1.5}
+.dish-card .pill{
+  position:absolute; top:var(--space-sm); left:var(--space-sm);
+  background:var(--cream); color:var(--navy); padding:5px 11px;
+  border-radius:var(--radius-pill); font:500 11px/1 var(--font-body); letter-spacing:.08em;
+}
+.dish-card .pill.acc{background:var(--red); color:var(--white)}
+.dish-card .pill.sage{background:var(--sage); color:var(--cream)}
+
+.c1{grid-column:span 6} /* hero */
+.c2{grid-column:span 6}
+.c3{grid-column:span 4}
+.c4{grid-column:span 4}
+.c5{grid-column:span 4}
+@media (max-width:900px){
+  .c1,.c2,.c3,.c4,.c5{grid-column:span 6}
+}
+@media (max-width:560px){
+  .c1,.c2,.c3,.c4,.c5{grid-column:span 12}
+}
+.carte-foot{
+  margin-top:var(--space-2xl); display:flex; justify-content:space-between;
+  align-items:center; gap:var(--space-md); flex-wrap:wrap;
+}
+.carte-foot .mono{font-family:var(--font-mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--text-invert-mute)}
+
+/* ─── 04 — events cinematic ─── */
+.events{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--space-lg)}
+.evcard{
+  position:relative; aspect-ratio:3/4; overflow:hidden;
+  background:var(--navy); border-radius:var(--radius-sm);
+}
+.evcard img{width:100%; height:100%; object-fit:cover; filter:brightness(.6) saturate(.9)}
+.evcard::after{
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(15,26,48,.1) 30%, rgba(15,26,48,.85) 100%);
+}
+.evcard .body{
+  position:absolute; left:0; right:0; bottom:0; z-index:2;
+  padding:var(--space-lg);
+}
+.evcard .date{
+  display:inline-flex; align-items:baseline; gap:8px; color:var(--cream);
+  font-family:var(--font-display); margin-bottom:var(--space-md);
+}
+.evcard .date b{font-size:48px; line-height:.9; font-weight:600}
+.evcard .date em{font-style:italic; font-weight:400; font-size:18px; opacity:.85}
+.evcard h4{
+  font-family:var(--font-display); font-style:italic; font-weight:500;
+  font-size:1.6rem; color:var(--cream); line-height:1.2; margin-bottom:6px;
+}
+.evcard .cat{
+  font-family:var(--font-mono); font-size:10px; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--cream); opacity:.75;
+}
+.evcard .pin{
+  position:absolute; top:var(--space-md); right:var(--space-md); z-index:2;
+  width:12px; height:12px; border-radius:50%; background:var(--red);
+  box-shadow:0 0 12px rgba(200,40,28,.6);
+}
+@media (max-width:900px){.events{grid-template-columns:1fr 1fr; gap:var(--space-md)}}
+@media (max-width:560px){.events{grid-template-columns:1fr}}
+
+/* ─── 05 — feed editorial ─── */
+.feed{display:grid; grid-template-columns:repeat(6,1fr); gap:var(--space-sm)}
+.feed-cell{aspect-ratio:1/1; overflow:hidden; position:relative; background:var(--navy)}
+.feed-cell img{width:100%; height:100%; object-fit:cover; transition:transform 500ms var(--ease)}
+.feed-cell:hover img{transform:scale(1.04)}
+.feed-cell .lab{position:absolute; left:8px; bottom:8px; padding:4px 9px; background:rgba(15,26,48,.75); border:1px solid rgba(244,236,220,.2); color:var(--cream); font:500 10px/1 var(--font-body); letter-spacing:.08em; border-radius:var(--radius-pill)}
+@media (max-width:900px){.feed{grid-template-columns:repeat(3,1fr)}}
+
+/* ─── 06 — infos cream block ─── */
+.infos{
+  display:grid; grid-template-columns:1.1fr 1fr; gap:var(--space-2xl); align-items:start;
+}
+.infos-l{padding-right:var(--space-md)}
+.infos-l h2{margin-bottom:var(--space-md)}
+.no-resa{
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--red); color:var(--white); padding:8px 16px;
+  border-radius:var(--radius-pill);
+  font:500 12px/1 var(--font-body); letter-spacing:.1em; text-transform:uppercase;
+  margin-bottom:var(--space-md);
+}
+.no-resa::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--white)}
+.hrs{margin-top:var(--space-lg)}
+.hrs-row{
+  display:flex; justify-content:space-between; padding:10px 0;
+  border-bottom:1px solid rgba(27,40,69,.18);
+  font-variant-numeric:tabular-nums; font-size:.95rem;
+}
+.hrs-row b{font-family:var(--font-display); font-style:italic; font-weight:500; color:var(--navy)}
+.hrs-row em{font-style:normal; color:var(--text-muted); font-family:var(--font-mono); font-size:.85rem; letter-spacing:.04em}
+
+.infos-photo{position:relative; aspect-ratio:4/5; overflow:hidden}
+.infos-photo img{width:100%; height:100%; object-fit:cover}
+.infos-photo .pin{
+  position:absolute; bottom:var(--space-lg); left:var(--space-lg); right:var(--space-lg);
+  background:var(--cream); padding:var(--space-md);
+  display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:center;
+}
+.infos-photo .pin::before{
+  content:""; width:14px; height:14px; border-radius:50%; background:var(--red);
+}
+.infos-photo .pin b{font-family:var(--font-display); font-style:italic; font-weight:500; color:var(--navy); font-size:18px}
+.infos-photo .pin em{font-family:var(--font-mono); font-style:normal; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--text-muted); display:block}
+@media (max-width:900px){.infos{grid-template-columns:1fr; gap:var(--space-xl)}}
+
+/* ─── footer ─── */
+.foot{background:#080F1F; color:var(--cream); padding:var(--space-2xl) 0 var(--space-md)}
+.foot .wrap{padding:0 32px}
+.foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:var(--space-xl)}
+.foot-brand .bm{font-family:var(--font-display); font-weight:700; font-size:48px; letter-spacing:.04em; color:var(--cream); display:inline-flex; align-items:center; gap:14px}
+.foot-brand .bm::before{content:""; width:18px; height:18px; border-radius:50%; background:var(--red)}
+.foot-brand .tagline{font-family:var(--font-display); font-style:italic; font-size:18px; color:var(--cream); opacity:.65; margin-top:8px}
+.foot h5{font-family:var(--font-mono); font-weight:500; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--cream); opacity:.55; margin:0 0 var(--space-md)}
+.foot a, .foot p, .foot div{color:var(--cream); opacity:.85; font-size:.92rem; line-height:1.9}
+.foot a:hover{opacity:1; color:var(--cream); text-decoration:underline; text-underline-offset:4px; text-decoration-color:var(--red)}
+.foot-bottom{
+  border-top:1px solid rgba(244,236,220,.12); margin-top:var(--space-xl); padding-top:var(--space-md);
+  display:flex; justify-content:space-between; gap:var(--space-md); flex-wrap:wrap;
+  font-family:var(--font-mono); font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--cream); opacity:.5;
+}
+@media (max-width:900px){.foot-grid{grid-template-columns:1fr 1fr} .foot-brand{grid-column:1/-1}}
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav class="nav" id="topnav">
+  <a class="bm" href="#" aria-label="HORACE">HORACE</a>
+  <div class="links" id="links">
+    <a href="carte.html">Carte</a>
+    <a href="evenements.html">Événements</a>
+    <a href="infos.html">Infos</a>
+  </div>
+  <div class="end">
+    <span class="open-dot"><span>Ouvert · 14h22</span></span>
+    <button class="burger" aria-label="Menu" onclick="document.getElementById('links').classList.toggle('open')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="assets/photos/facade.png" alt="Façade de HORACE, 40 rue Poquelin Molière à Bordeaux">
+  </div>
+  <div class="ballon b1" aria-hidden="true" style="background-size: cover; background-position: center center"></div>
+
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="eyebrow"><span class="dot"></span>Bordeaux · Bistro contemporain · depuis 2019</div>
+      <h1>HORACE<em>, café</em><em>cuisine<span class="dot"> · </span>canons.</em></h1>
+      <p class="hero-sub">
+        Le matin, on passe le café. À midi, on cuisine au marché. Le soir, on partage
+        une bouteille au comptoir. <em>Pas de réservations</em> — on garde la porte ouverte.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="carte.html">Voir la carte</a>
+        <a class="btn btn-line" href="infos.html">Nous trouver</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-info">
+        Aujourd'hui · vendredi 22 mai
+        <b>9h00 → 18h30</b>
+        <hr>
+        Brunch · dimanche
+        <b>9h30 → 15h00</b>
+        <hr>
+        40, rue Poquelin Molière
+        <b>33000 Bordeaux</b>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-cue">Faites défiler</div>
+</section>
+
+<!-- ─── 02 INTRO ─── -->
+<section class="section" id="histoire">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="left">
+        <div class="eyebrow">Chapitre I</div>
+        <h2>Le café <em>d'à côté,</em><br>la cuisine <em>du dessus.</em></h2>
+      </div>
+      <div class="right">
+        <p>Sept ans déjà. Une équipe qui vient du Black List, exigeante sur le grain, plus encore sur l'assiette. Une carte qui change quand le marché change.</p>
+      </div>
+    </div>
+    <div class="intro">
+      <div class="intro-text">
+        <p class="quote">Cuisiner ce qu'on a envie de manger, et faire en sorte que ça vous donne envie de revenir.</p>
+        <p>HORACE est un café-cuisine qui ne s'embarrasse pas du décorum. On cuisine au gaz, on tire le café main par main, on coupe les légumes à la commande. La salle tient une trentaine de couverts, la rue tient quatre tables aux beaux jours, le comptoir tient une dizaine d'amis.</p>
+        <p>Le résultat&nbsp;: une carte qui bouge chaque semaine, un brunch qui se mérite (arriver tôt le dimanche), une cave courte et nature, et autant de pâtisseries qu'il en faut pour tenir l'après-midi.</p>
+      </div>
+      <div class="intro-photo">
+        <span class="num">01</span>
+        <img src="assets/photos/interieur2.png" alt="Salle de HORACE, comptoir mosaïque bleue, suspensions globe">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 03 CARTE ─── -->
+<section class="section" id="carte">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="left">
+        <div class="eyebrow">Chapitre II — Semaine du 18 mai</div>
+        <h2>La <em>carte</em>, ce qu'on cuisine en ce moment.</h2>
+      </div>
+      <div class="right">
+        <p>Six plats vedettes en photo. Toute la carte — brunch, plats, desserts, cave — est sur la page suivante.</p>
+      </div>
+    </div>
+
+    <div class="carte-photos">
+      <article class="dish-card c1">
+        <span class="pill">Plat de la semaine</span>
+        <img src="assets/photos/plat-cabillaud.png" alt="Cabillaud sur poireaux">
+        <div class="pad">
+          <div class="row">
+            <h4>Cabillaud, beurre d'herbes</h4>
+            <span class="price">19€</span>
+          </div>
+          <p>Pommes vitelotte, sabayon citron, jus d'aneth, perles de pain noir.</p>
+        </div>
+      </article>
+      <article class="dish-card c2">
+        <span class="pill">Magret IGP</span>
+        <img src="assets/photos/plat-carni.png" alt="Plat carni du jour">
+        <div class="pad">
+          <div class="row">
+            <h4>Magret de canard, jus cerise</h4>
+            <span class="price">21€</span>
+          </div>
+          <p>Demi magret IGP, betteraves rôties fumées, carottes fanes, réduction cerise &amp; balsamique.</p>
+        </div>
+      </article>
+      <article class="dish-card c3">
+        <span class="pill sage">Végé</span>
+        <img src="assets/photos/pass-cuisine.png" alt="Plats au pass cuisine">
+        <div class="pad">
+          <div class="row">
+            <h4>Raviole ouverte</h4>
+            <span class="price">17€</span>
+          </div>
+          <p>Ricotta aux herbes, beurre blanc pamplemousse, fenouil &amp; courgettes crues.</p>
+        </div>
+      </article>
+      <article class="dish-card c4">
+        <span class="pill acc">Pâtisseries</span>
+        <img src="assets/photos/desserts.png" alt="Sélection de pâtisseries">
+        <div class="pad">
+          <div class="row">
+            <h4>Cheesecake caramel</h4>
+            <span class="price">9€</span>
+          </div>
+          <p>Beurre salé, biscuit sablé, fleurs comestibles bleuets.</p>
+        </div>
+      </article>
+      <article class="dish-card c5">
+        <span class="pill">Café Coutume</span>
+        <img src="assets/photos/latte.png" alt="Latte art en tasse navy">
+        <div class="pad">
+          <div class="row">
+            <h4>Latte du comptoir</h4>
+            <span class="price">4€20</span>
+          </div>
+          <p>Grain de spécialité, latte art au pichet, lait bio de la coopérative SVEP.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="carte-foot">
+      <span class="mono">Dernière mise à jour · 18.05.2026 — la carte bouge avec le marché.</span>
+      <a class="btn btn-line" href="carte.html">Voir toute la carte →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 04 EVENTS ─── -->
+<section class="section" id="evenements">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="left">
+        <div class="eyebrow">Chapitre III — Agenda</div>
+        <h2>Soirées, brunchs <em>spéciaux,</em><br>privatisations.</h2>
+      </div>
+      <div class="right">
+        <p>HORACE se prête au sur-mesure. Le lieu peut se louer en privé, soir ou week-end. Écrivez-nous, on répond vite.</p>
+      </div>
+    </div>
+
+    <div class="events">
+      <article class="evcard">
+        <span class="pin" aria-hidden="true"></span>
+        <img src="assets/photos/latte.png" alt="">
+        <div class="body">
+          <div class="date"><b>12</b><em>juin</em></div>
+          <h4>Vins natures de Loire, dégustation</h4>
+          <div class="cat">4 vigneronnes · 12 cuvées · 18h–22h</div>
+        </div>
+      </article>
+      <article class="evcard">
+        <span class="pin" aria-hidden="true"></span>
+        <img src="assets/photos/desserts.png" alt="">
+        <div class="body">
+          <div class="date"><b>23</b><em>juin</em></div>
+          <h4>Brunch fête des pères, formule allongée</h4>
+          <div class="cat">Dimanche · 9h30 → 15h</div>
+        </div>
+      </article>
+      <article class="evcard">
+        <span class="pin" aria-hidden="true"></span>
+        <img src="assets/photos/interieur.png" alt="">
+        <div class="body">
+          <div class="date"><b>05</b><em>juillet</em></div>
+          <h4>Concert &amp; canons · jazz manouche</h4>
+          <div class="cat">Soirée · entrée libre · 20h</div>
+        </div>
+      </article>
+    </div>
+
+    <div class="carte-foot">
+      <span class="mono" style="max-width:32em">Anniversaires, séminaires, after-works, lancements — on a déjà accueilli un peu de tout.</span>
+      <a class="btn btn-primary" href="evenements.html#privatisation">Privatiser HORACE</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 05 CARNET ─── -->
+<section class="section" id="carnet">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="left">
+        <div class="eyebrow">Chapitre IV — Le carnet</div>
+        <h2>Coulisses, <em>marchés,</em><br>nouveautés <em>de la semaine.</em></h2>
+      </div>
+      <div class="right">
+        <p>On documente la vie du café ici — pas un mirroir d'Instagram, plutôt un carnet de bord. Photos prises maison, pas filtrées.</p>
+      </div>
+    </div>
+    <div class="feed">
+      <a href="#" class="feed-cell"><img src="assets/photos/plat-cabillaud.png" alt="Cabillaud"><span class="lab">Plat · #142</span></a>
+      <a href="#" class="feed-cell"><img src="assets/photos/desserts.png" alt="Pâtisseries"><span class="lab">Pâtisseries</span></a>
+      <a href="#" class="feed-cell"><img src="assets/photos/pass-cuisine.png" alt="Pass cuisine"><span class="lab">Pass · 12h47</span></a>
+      <a href="#" class="feed-cell"><img src="assets/photos/plat-carni.png" alt="Carni"><span class="lab">Carni</span></a>
+      <a href="#" class="feed-cell"><img src="assets/photos/latte.png" alt="Latte"><span class="lab">Café · Coutume</span></a>
+      <a href="#" class="feed-cell"><img src="assets/photos/interieur.png" alt="Salle"><span class="lab">La salle</span></a>
+    </div>
+    <div class="carte-foot">
+      <span class="mono">@horace.cafe · 12.6k abonnés</span>
+      <a class="btn btn-ghost" href="https://instagram.com/horace.cafe">Suivre sur Instagram →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 06 INFOS ─── -->
+<section class="section cream" id="infos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="left">
+        <div class="eyebrow">Chapitre V — Pratique</div>
+        <h2>Nous <em>trouver,</em><br>nous <em>écrire.</em></h2>
+      </div>
+      <div class="right">
+        <p>Pas de module de réservation — on travaille au premier arrivé, premier servi. Pour une privatisation, écrivez-nous.</p>
+      </div>
+    </div>
+    <div class="infos">
+      <div class="infos-l">
+        <span class="no-resa">Pas de réservations</span>
+        <h3 style="font-size:1.875rem; margin-bottom:var(--space-md)">40, rue Poquelin Molière — 33000 Bordeaux</h3>
+        <p style="margin:0 0 var(--space-md); color:var(--text); max-width:32em">Quartier Grand-Théâtre. Tram B arrêt Grand-Théâtre · 4 min à pied. Parking Mériadeck à 500m.</p>
+        <a class="btn btn-line" style="border-color:var(--navy); color:var(--navy)" href="https://maps.google.com/?q=40+rue+Poquelin+Molière+Bordeaux">Itinéraire Google →</a>
+
+        <div class="hrs">
+          <div class="hrs-row"><b>Lundi</b><em>fermé</em></div>
+          <div class="hrs-row"><b>Mardi → Vendredi</b><em>9h00 → 18h30</em></div>
+          <div class="hrs-row"><b>Samedi</b><em>9h30 → 18h30</em></div>
+          <div class="hrs-row"><b>Dimanche · brunch</b><em>9h30 → 15h00</em></div>
+        </div>
+      </div>
+      <div class="infos-photo">
+        <img src="assets/photos/facade.png" alt="Façade HORACE">
+        <div class="pin">
+          <div>
+            <b>HORACE</b>
+            <em>40 r. Poquelin Molière</em>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="bm">HORACE</div>
+        <div class="tagline">café · cuisine · canons</div>
+        <p style="margin-top:var(--space-md); max-width:32ch">Bistro contemporain à Bordeaux. Cuisine au marché, cave naturelle, table accueillante.</p>
+      </div>
+      <div>
+        <h5>Pages</h5>
+        <a href="index.html">Accueil</a><br>
+        <a href="carte.html">Carte</a><br>
+        <a href="evenements.html">Événements</a><br>
+        <a href="infos.html">Infos pratiques</a>
+      </div>
+      <div>
+        <h5>Suivre</h5>
+        <a href="https://instagram.com/horace.cafe">Instagram</a><br>
+        <a href="https://facebook.com/horace.cafe">Facebook</a><br>
+        <a href="mailto:bonjour@horace-cafe.fr">bonjour@horace-cafe.fr</a>
+      </div>
+      <div>
+        <h5>Adresse</h5>
+        40, r. Poquelin Molière<br>
+        33000 Bordeaux<br>
+        Pas de réservations
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© HORACE 2026 — café · cuisine · canons</span>
+      <span>Mentions légales · Cookies</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('topnav');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled', window.scrollY>30);
+});
+document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>{
+  document.getElementById('links').classList.remove('open');
+}));
+</script>
+
+</body>
+</html>
