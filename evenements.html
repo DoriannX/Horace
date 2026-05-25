@@ -10,63 +10,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 
-<style>
-/* events cinematic cards */
-.events{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--space-lg); max-width:var(--max-w); margin:0 auto; padding:0 32px}
-.evcard{position:relative; aspect-ratio:3/4; overflow:hidden; background:var(--navy); border-radius:var(--radius-sm); transition:transform var(--dur) var(--ease)}
-.evcard:hover{transform:translateY(-4px)}
-.evcard img{width:100%; height:100%; object-fit:cover; filter:brightness(.55) saturate(.9)}
-.evcard::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(15,26,48,.15) 30%, rgba(15,26,48,.9) 100%)}
-.evcard .body{position:absolute; left:0; right:0; bottom:0; z-index:2; padding:var(--space-lg)}
-.evcard .date{display:inline-flex; align-items:baseline; gap:8px; color:var(--cream); font-family:var(--font-display); margin-bottom:var(--space-md)}
-.evcard .date b{font-size:48px; line-height:.9; font-weight:600}
-.evcard .date em{font-style:italic; font-weight:400; font-size:18px; opacity:.85}
-.evcard h4{font-family:var(--font-display); font-style:italic; font-weight:500; font-size:1.5rem; color:var(--cream); line-height:1.2; margin-bottom:6px}
-.evcard .cat{font-family:var(--font-mono); font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--cream); opacity:.75}
-.evcard .pin{position:absolute; top:var(--space-md); right:var(--space-md); z-index:2; width:12px; height:12px; border-radius:50%; background:var(--red); box-shadow:0 0 12px rgba(200,40,28,.6)}
-@media (max-width:900px){.events{grid-template-columns:1fr 1fr; gap:var(--space-md)}}
-@media (max-width:560px){.events{grid-template-columns:1fr}}
-
-/* privatisation split */
-.priv{max-width:var(--max-w); margin:0 auto; padding:0 32px; display:grid; grid-template-columns:1fr 1fr; gap:var(--space-2xl); align-items:center}
-.priv-photo{position:relative; aspect-ratio:4/5; overflow:hidden}
-.priv-photo img{width:100%; height:100%; object-fit:cover}
-.priv-photo .pin{position:absolute; bottom:var(--space-md); left:var(--space-md); right:var(--space-md); background:var(--cream); padding:var(--space-md); color:var(--navy)}
-.priv-photo .pin b{font-family:var(--font-display); font-style:italic; font-weight:500; font-size:1.2rem; display:block}
-.priv-photo .pin em{font-style:normal; font-family:var(--font-mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--text-muted)}
-.priv-copy h3{font-family:var(--font-display); font-weight:500; font-size:clamp(1.75rem,2.5vw + .5rem,2.75rem); line-height:1.1; margin-bottom:var(--space-md); color:var(--cream)}
-.priv-copy h3 em{font-style:italic; font-weight:400}
-.priv-copy p{margin:0 0 var(--space-md); color:rgba(244,236,220,.88); max-width:38em; line-height:1.7}
-.stats{display:grid; grid-template-columns:1fr 1fr 1fr; gap:var(--space-md); margin:var(--space-lg) 0; padding:var(--space-md) 0; border-top:1px solid rgba(244,236,220,.18); border-bottom:1px solid rgba(244,236,220,.18)}
-.stats div{font-family:var(--font-mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:rgba(244,236,220,.65)}
-.stats div b{display:block; font-family:var(--font-display); font-style:italic; font-weight:500; font-size:1.875rem; color:var(--cream); letter-spacing:0; text-transform:none; margin-top:4px}
-@media (max-width:840px){.priv{grid-template-columns:1fr; gap:var(--space-lg)}}
-
-/* form */
-.form-wrap{max-width:680px; margin:0 auto; padding:0 32px}
-.form-grid{display:grid; grid-template-columns:1fr 1fr; gap:var(--space-md)}
-.form-grid .full{grid-column:1/-1}
-.field{display:flex; flex-direction:column; gap:6px}
-.field label{font-family:var(--font-mono); font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--cream); opacity:.75}
-.field label .req{color:var(--red); margin-left:4px}
-.field input, .field select, .field textarea{background:rgba(244,236,220,.06); color:var(--cream); border:1.5px solid rgba(244,236,220,.3); border-radius:var(--radius-sm); padding:14px 16px; font:400 15px/1.4 var(--font-body); transition:all var(--dur) var(--ease)}
-.field textarea{min-height:120px; resize:vertical; font-family:var(--font-body)}
-.field input:focus, .field select:focus, .field textarea:focus{outline:none; border-color:var(--cream); background:rgba(244,236,220,.1)}
-.field input::placeholder, .field textarea::placeholder{color:rgba(244,236,220,.35)}
-.form-submit{display:flex; justify-content:space-between; gap:var(--space-md); align-items:center; flex-wrap:wrap; margin-top:var(--space-md)}
-.form-submit .mono{color:rgba(244,236,220,.55); font-family:var(--font-mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase}
-@media (max-width:560px){.form-grid{grid-template-columns:1fr}}
-
-/* quotes */
-.quotes{max-width:var(--max-w); margin:0 auto; padding:0 32px; display:grid; grid-template-columns:1fr 1fr; gap:var(--space-xl)}
-.quote{padding:var(--space-lg) 0; border-top:1px solid rgba(27,40,69,.18)}
-.quote p{font-family:var(--font-display); font-style:italic; font-weight:400; font-size:clamp(1.125rem,1vw + .65rem,1.4rem); line-height:1.45; color:var(--navy); margin:0 0 var(--space-md); max-width:32em}
-.quote p::before, .quote p::after{color:var(--red); font-size:1.2em}
-.quote p::before{content:"\201C"; margin-right:.1em}
-.quote p::after{content:"\201D"}
-.quote .who{font-family:var(--font-mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--text-muted)}
-@media (max-width:840px){.quotes{grid-template-columns:1fr; gap:var(--space-md)}}
-</style>
 </head>
 <body>
 
@@ -92,7 +35,7 @@
     <div class="eyebrow"><span class="dot"></span>Événements · privatisations</div>
     <h1>Vivez HORACE <em>autrement.</em></h1>
     <p class="lede">Dégustations, soirées, brunchs spéciaux, événements privés. Le lieu se prête au sur-mesure — la porte est ouverte, la cuisine s'adapte.</p>
-    <div style="display:flex; gap:var(--space-md); margin-top:var(--space-md); flex-wrap:wrap">
+    <div class="cta-row">
       <a class="btn btn-primary" href="#privatisation">Privatiser le lieu</a>
       <a class="btn btn-line" href="#agenda">Voir l'agenda</a>
     </div>
@@ -105,57 +48,59 @@
     <div class="sec-head">
       <div>
         <div class="eyebrow">Chapitre I — Agenda</div>
-        <h2 style="color:var(--cream)">5 <em>dates</em><br>avant l'été.</h2>
+        <h2>5 <em>dates</em><br>avant l'été.</h2>
       </div>
       <div class="right"><p>Soirées dégustation, brunchs spéciaux, concerts, pop-ups. Annonces régulières sur Instagram pour les places limitées.</p></div>
     </div>
   </div>
-  <div class="events">
-    <article class="evcard">
-      <span class="pin"></span>
-      <img src="assets/photos/latte.png" alt="">
-      <div class="body">
-        <div class="date"><b>12</b><em>juin · jeu.</em></div>
-        <h4>Vins natures de Loire</h4>
-        <div class="cat">4 vigneronnes · 12 cuvées · 18h–22h · sur inscription</div>
-      </div>
-    </article>
-    <article class="evcard">
-      <span class="pin"></span>
-      <img src="assets/photos/desserts.png" alt="">
-      <div class="body">
-        <div class="date"><b>18</b><em>juin · mer.</em></div>
-        <h4>Pop-up Mahaut × HORACE</h4>
-        <div class="cat">Pâtisserie collab · 100 pièces · à emporter</div>
-      </div>
-    </article>
-    <article class="evcard">
-      <span class="pin"></span>
-      <img src="assets/photos/plat-carni.png" alt="">
-      <div class="body">
-        <div class="date"><b>23</b><em>juin · dim.</em></div>
-        <h4>Brunch fête des pères</h4>
-        <div class="cat">Formule allongée · 9h30 → 15h</div>
-      </div>
-    </article>
-    <article class="evcard">
-      <span class="pin"></span>
-      <img src="assets/photos/interieur2.png" alt="">
-      <div class="body">
-        <div class="date"><b>05</b><em>juillet · ven.</em></div>
-        <h4>Trio jazz manouche &amp; canons</h4>
-        <div class="cat">Concert · entrée libre · 20h</div>
-      </div>
-    </article>
-    <article class="evcard">
-      <span class="pin"></span>
-      <img src="assets/photos/facade.png" alt="">
-      <div class="body">
-        <div class="date"><b>13</b><em>juillet · sam.</em></div>
-        <h4>Apéro du 14 juillet</h4>
-        <div class="cat">Cocktail · terrasse · DJ vinyle · 19h–minuit</div>
-      </div>
-    </article>
+  <div class="wrap">
+    <div class="events">
+      <article class="evcard">
+        <span class="pin"></span>
+        <img src="assets/photos/latte.png" alt="">
+        <div class="body">
+          <div class="date"><b>12</b><em>juin · jeu.</em></div>
+          <h4>Vins natures de Loire</h4>
+          <div class="cat">4 vigneronnes · 12 cuvées · 18h–22h · sur inscription</div>
+        </div>
+      </article>
+      <article class="evcard">
+        <span class="pin"></span>
+        <img src="assets/photos/desserts.png" alt="">
+        <div class="body">
+          <div class="date"><b>18</b><em>juin · mer.</em></div>
+          <h4>Pop-up Mahaut × HORACE</h4>
+          <div class="cat">Pâtisserie collab · 100 pièces · à emporter</div>
+        </div>
+      </article>
+      <article class="evcard">
+        <span class="pin"></span>
+        <img src="assets/photos/plat-carni.png" alt="">
+        <div class="body">
+          <div class="date"><b>23</b><em>juin · dim.</em></div>
+          <h4>Brunch fête des pères</h4>
+          <div class="cat">Formule allongée · 9h30 → 15h</div>
+        </div>
+      </article>
+      <article class="evcard">
+        <span class="pin"></span>
+        <img src="assets/photos/interieur2.png" alt="">
+        <div class="body">
+          <div class="date"><b>05</b><em>juillet · ven.</em></div>
+          <h4>Trio jazz manouche &amp; canons</h4>
+          <div class="cat">Concert · entrée libre · 20h</div>
+        </div>
+      </article>
+      <article class="evcard">
+        <span class="pin"></span>
+        <img src="assets/photos/facade.png" alt="">
+        <div class="body">
+          <div class="date"><b>13</b><em>juillet · sam.</em></div>
+          <h4>Apéro du 14 juillet</h4>
+          <div class="cat">Cocktail · terrasse · DJ vinyle · 19h–minuit</div>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -165,7 +110,7 @@
     <div class="sec-head">
       <div>
         <div class="eyebrow">Chapitre II — Privatisations</div>
-        <h2 style="color:var(--cream)">Votre événement,<br><em>notre cuisine.</em></h2>
+        <h2>Votre événement,<br><em>notre cuisine.</em></h2>
       </div>
       <div class="right"><p>Petits comités au comptoir, ou privatisation totale du lieu. Carte sur mesure, vins choisis ensemble, service inclus.</p></div>
     </div>
@@ -184,7 +129,7 @@
         <div>Tarif dès<b>45€ / pers.</b></div>
       </div>
       <p>Carte sur mesure avec l'équipe, vins choisis ensemble, mise en place et service inclus. Pour les contraintes spécifiques (allergènes, casher, halal), on s'adapte avec un peu d'avance.</p>
-      <a class="btn btn-primary" href="#form" style="margin-top:var(--space-md)">Demander un devis</a>
+      <a class="btn btn-primary mt-md" href="#form">Demander un devis</a>
     </div>
   </div>
 </section>
@@ -193,7 +138,7 @@
 <section class="section" id="form">
   <div class="wrap">
     <div class="sec-head">
-      <div><div class="eyebrow">Chapitre III — Demande</div><h2 style="color:var(--cream)">Parlez-nous<br>de votre <em>projet.</em></h2></div>
+      <div><div class="eyebrow">Chapitre III — Demande</div><h2>Parlez-nous<br>de votre <em>projet.</em></h2></div>
       <div class="right"><p>Réponse sous 48 heures. Pour les demandes urgentes, écrivez directement à bonjour@horace-cafe.fr</p></div>
     </div>
   </div>
@@ -234,10 +179,10 @@
 <footer class="foot">
   <div class="wrap">
     <div class="foot-grid">
-      <div class="foot-brand"><div class="bm">HORACE</div><div class="tagline">café · cuisine · canons</div><p style="margin-top:var(--space-md); max-width:32ch">Bistro contemporain à Bordeaux.</p></div>
+      <div class="foot-brand"><div class="bm">HORACE</div><div class="tagline">café · cuisine · canons</div><p>Bistro contemporain à Bordeaux.</p></div>
       <div><h5>Pages</h5><a href="index.html">Accueil</a><br><a href="carte.html">Carte</a><br><a href="evenements.html">Événements</a><br><a href="infos.html">Infos</a></div>
       <div><h5>Suivre</h5><a href="https://instagram.com/horace.cafe">Instagram</a><br><a href="https://facebook.com/horace.cafe">Facebook</a><br><a href="mailto:bonjour@horace-cafe.fr">bonjour@horace-cafe.fr</a></div>
-      <div><h5>Adresse</h5>40, r. Poquelin Molière<br>33000 Bordeaux<br>Pas de réservations</div>
+      <div><h5>Adresse</h5>40, r. Poquelin Molière<br>33000 Bordeaux<br><a href="tel:+33556900193">05 56 90 01 93</a><br>Pas de réservations</div>
     </div>
     <div class="foot-bottom"><span>© HORACE 2026</span><span>Mentions légales</span></div>
   </div>
