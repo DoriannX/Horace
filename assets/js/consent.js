@@ -31,5 +31,10 @@ tarteaucitron.init({
 /* Footer "Gérer les cookies" → reopen the consent panel (delegated, every page) */
 document.addEventListener("click", function (e) {
   var link = e.target.closest(".js-cookies");
-  if (link) { e.preventDefault(); tarteaucitron.userInterface.openPanel(); }
+  if (link) {
+    e.preventDefault();
+    if (typeof tarteaucitron !== "undefined" && tarteaucitron.userInterface) {
+      tarteaucitron.userInterface.openPanel();
+    }
+  }
 });
