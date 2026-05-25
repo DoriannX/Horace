@@ -67,6 +67,7 @@ function nowParis(date = new Date()) {
 }
 
 const toMin = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+const minToHHMM = n => `${String((n / 60) | 0).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;
 
 function computeStatus(t = nowParis()) {
   const ranges = HORAIRES[t.day];
@@ -79,14 +80,14 @@ const FR_DAYS = ['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
 const fmtTime = hhmm => { const [h, m] = hhmm.split(':'); return `${+h}h${m === '00' ? '' : m}`; };
 
 function nextOpeningLabel(day, minutes) {
-  const today = HORAIRES[day];
-  if (today) {
-    const later = today.map(r => toMin(r[0])).filter(m => m > minutes).sort((a, b) => a - b)[0];
-    if (later != null) return `à ${fmtTime(String(later/60|0).padStart(2,'0')+':'+String(later%60).padStart(2,'0'))}`;
+  const todayRanges = HORAIRES[day];
+  if (todayRanges) {
+    const later = todayRanges.map(([o]) => toMin(o)).filter(m => m > minutes).sort((a, b) => a - b)[0];
+    if (later != null) return `à ${fmtTime(minToHHMM(later))}`;
   }
   for (let i = 1; i <= 7; i++) {
-    const d = (day + i) % 7, r = HORAIRES[d];
-    if (r) return `${FR_DAYS[d]} ${fmtTime(r[0])}`;
+    const d = (day + i) % 7, ranges = HORAIRES[d];
+    if (ranges) return `${FR_DAYS[d]} ${fmtTime(ranges[0][0])}`; // ranges[0][0] = ouverture du 1er créneau
   }
   return ''; // injoignable : au moins un jour ouvert
 }
