@@ -22,7 +22,9 @@
     <a href="infos.html">Infos</a>
   </div>
   <div class="end">
-    <span class="open-dot"><span>Ouvert · 14h22</span></span>
+    <span class="open-dot" data-status>
+      <span class="open-dot__text">Horaires</span>
+    </span>
     <button class="burger" aria-label="Menu" onclick="document.getElementById('links').classList.toggle('open')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
     </button>
@@ -311,6 +313,7 @@
   </div>
 </footer>
 
+<script defer src="status.js"></script>
 <script>
 const nav=document.getElementById('topnav');
 window.addEventListener('scroll',()=>{
