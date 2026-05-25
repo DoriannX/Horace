@@ -9,66 +9,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-
-<style>
-.addr-grid{max-width:var(--max-w); margin:0 auto; padding:0 32px; display:grid; grid-template-columns:1fr 1fr; gap:var(--space-2xl); align-items:start}
-.addr h3{font-family:var(--font-display); font-weight:500; font-size:clamp(1.75rem,2vw + .5rem,2.5rem); margin-bottom:var(--space-md); line-height:1.1; letter-spacing:-.015em; color:var(--cream)}
-.addr h3 em{font-style:italic; font-weight:400}
-.addr p{margin:0 0 var(--space-md); line-height:1.7; max-width:36em; color:rgba(244,236,220,.85)}
-.no-resa{display:inline-flex; align-items:center; gap:8px; background:var(--red); color:var(--white); padding:8px 16px; border-radius:var(--radius-pill); font:500 11px/1.2 var(--font-body); letter-spacing:.1em; text-transform:uppercase; margin-bottom:var(--space-md)}
-.no-resa::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--white)}
-.hrs{margin-top:var(--space-md)}
-.hrs-row{display:flex; justify-content:space-between; padding:11px 0; border-bottom:1px solid rgba(244,236,220,.18); font-variant-numeric:tabular-nums; font-size:.98rem}
-.hrs-row b{font-family:var(--font-display); font-style:italic; font-weight:500; color:var(--cream); font-size:1.05rem}
-.hrs-row em{font-style:normal; color:rgba(244,236,220,.7); font-family:var(--font-mono); font-size:.88rem; letter-spacing:.04em}
-.hrs-row.closed em{color:var(--red); opacity:1}
-@media (max-width:840px){.addr-grid{grid-template-columns:1fr; gap:var(--space-lg)}}
-
-/* map full-bleed dark */
-.map{width:100%; aspect-ratio:21/9; background:var(--navy-deep); position:relative; overflow:hidden;
-  background-image:
-    linear-gradient(135deg, rgba(244,236,220,.04) 25%, transparent 25%, transparent 50%, rgba(244,236,220,.04) 50%, rgba(244,236,220,.04) 75%, transparent 75%),
-    linear-gradient(45deg, rgba(244,236,220,.03) 25%, transparent 25%, transparent 50%, rgba(244,236,220,.03) 50%, rgba(244,236,220,.03) 75%, transparent 75%);
-  background-size:120px 120px, 80px 80px;}
-.map .grid-lines{position:absolute; inset:0; background-image:linear-gradient(rgba(244,236,220,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(244,236,220,.08) 1px, transparent 1px); background-size:60px 60px; pointer-events:none}
-.map .ribbon{position:absolute; left:14%; right:18%; top:62%; height:24px; background:rgba(244,236,220,.06); border-top:1px solid rgba(244,236,220,.12); border-bottom:1px solid rgba(244,236,220,.12); transform:rotate(-2deg)}
-.map .ribbon::before{content:"rue Poquelin Molière"; position:absolute; top:50%; left:var(--space-md); transform:translateY(-50%); font-family:var(--font-mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:rgba(244,236,220,.55)}
-.map .pin{position:absolute; top:48%; left:50%; transform:translate(-50%,-100%); display:flex; flex-direction:column; align-items:center; gap:8px}
-.map .pin .ball{width:28px; height:28px; border-radius:50%; background:radial-gradient(circle at 32% 32%, #e54a3e, var(--red) 60%, var(--red-dark)); box-shadow:0 8px 28px rgba(200,40,28,.6), inset 4px 6px 10px rgba(255,255,255,.3); animation:bounce 2.4s var(--ease) infinite; position:relative}
-@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.map .pin .ball::after{content:""; position:absolute; top:28px; left:50%; transform:translateX(-50%); width:2px; height:24px; background:var(--cream); opacity:.5}
-.map .pin .label{margin-top:42px; background:var(--cream); padding:10px 18px; font-family:var(--font-display); font-style:italic; font-weight:500; font-size:1.1rem; color:var(--navy); border-radius:var(--radius-sm); box-shadow:0 8px 24px rgba(0,0,0,.4)}
-.map .cta-overlay{position:absolute; bottom:var(--space-md); right:var(--space-md); display:flex; gap:var(--space-sm)}
-
-/* access cards */
-.access-grid{max-width:var(--max-w); margin:0 auto; padding:0 32px; display:grid; grid-template-columns:repeat(4,1fr); gap:var(--space-lg)}
-.access-card{padding:var(--space-md) 0; border-top:3px solid var(--cream)}
-.access-card .ico{font-family:var(--font-display); font-style:italic; font-weight:500; font-size:2rem; color:var(--red); line-height:1; margin-bottom:var(--space-sm)}
-.access-card h4{font-family:var(--font-display); font-style:italic; font-weight:500; font-size:1.25rem; color:var(--cream); margin-bottom:6px}
-.access-card p{margin:0; color:rgba(244,236,220,.75); font-size:.92rem; line-height:1.55}
-@media (max-width:840px){.access-grid{grid-template-columns:1fr 1fr; gap:var(--space-md)}}
-@media (max-width:480px){.access-grid{grid-template-columns:1fr}}
-
-/* contact (cream block for contrast) */
-.contact-grid{max-width:var(--max-w); margin:0 auto; padding:0 32px; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:var(--space-lg)}
-.contact-card{padding:var(--space-md); border:1.5px solid var(--navy); transition:all var(--dur) var(--ease); background:var(--cream)}
-.contact-card:hover{background:var(--cream-warm)}
-.contact-card .lab{font-family:var(--font-mono); font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--text-muted); margin-bottom:var(--space-xs)}
-.contact-card h4{font-family:var(--font-display); font-style:italic; font-weight:500; font-size:1.25rem; color:var(--navy); margin-bottom:6px}
-.contact-card a{color:var(--navy); border-bottom:1.5px solid var(--red); padding-bottom:1px}
-@media (max-width:840px){.contact-grid{grid-template-columns:1fr}}
-
-/* FAQ */
-.faq{max-width:780px; margin:0 auto; padding:0 32px}
-.faq-item{border-bottom:1px solid rgba(244,236,220,.18)}
-.faq-item details{padding:var(--space-md) 0}
-.faq-item summary{list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:var(--space-md); font-family:var(--font-display); font-style:italic; font-weight:500; font-size:clamp(1.125rem,1vw + .65rem,1.375rem); color:var(--cream)}
-.faq-item summary::-webkit-details-marker{display:none}
-.faq-item summary::after{content:"+"; font-family:var(--font-mono); font-style:normal; font-size:24px; color:var(--red); transition:transform var(--dur) var(--ease); line-height:1}
-.faq-item details[open] summary::after{content:"−"}
-.faq-item details[open]{padding-bottom:var(--space-lg)}
-.faq-item .a{margin-top:var(--space-md); color:rgba(244,236,220,.75); line-height:1.7; max-width:36em}
-</style>
 </head>
 <body>
 
@@ -101,7 +41,7 @@
 <section class="section" id="horaires">
   <div class="wrap">
     <div class="sec-head">
-      <div><div class="eyebrow">Chapitre I — Adresse</div><h2 style="color:var(--cream)"><em>Adresse</em><br>&amp; horaires.</h2></div>
+      <div><div class="eyebrow">Chapitre I — Adresse</div><h2><em>Adresse</em><br>&amp; horaires.</h2></div>
       <div class="right"><p>Bordeaux centre, quartier Grand-Théâtre. Rue pavée calme, à 3 min des Quinconces et 4 min du Triangle d'or.</p></div>
     </div>
   </div>
@@ -110,14 +50,14 @@
       <span class="no-resa">⚠ Pas de réservations</span>
       <h3>40, rue Poquelin Molière<br>33000 <em>Bordeaux.</em></h3>
       <p>Quartier Grand-Théâtre. Rue pavée calme — repérez la façade aux fenêtres bleu nuit et au ballon rouge.</p>
-      <p style="font-family:var(--font-display); font-style:italic; color:var(--cream); font-size:1.05rem">Premier arrivé, premier servi. Le week-end, mieux vaut arriver tôt — surtout pour le brunch du dimanche.</p>
-      <div style="display:flex; gap:var(--space-sm); margin-top:var(--space-lg); flex-wrap:wrap">
+      <p class="resa-note">Premier arrivé, premier servi. Le week-end, mieux vaut arriver tôt — surtout pour le brunch du dimanche.</p>
+      <div class="cta-row">
         <a class="btn btn-line" href="https://maps.google.com/?q=40+rue+Poquelin+Molière+Bordeaux">Itinéraire Google →</a>
         <a class="btn btn-line" href="tel:+33556900193">Appeler · 05 56 90 01 93</a>
       </div>
     </div>
     <div class="addr">
-      <div class="eyebrow" style="margin-bottom:var(--space-md)">— Horaires d'ouverture</div>
+      <div class="eyebrow mb-md">— Horaires d'ouverture</div>
       <h3>Du <em>mardi</em><br>au <em>dimanche.</em></h3>
       <div class="hrs">
         <div class="hrs-row closed"><b>Lundi</b><em>fermé · repos</em></div>
@@ -125,13 +65,13 @@
         <div class="hrs-row"><b>Samedi</b><em>9h30 → 18h30</em></div>
         <div class="hrs-row"><b>Dimanche · brunch</b><em>9h30 → 14h30</em></div>
       </div>
-      <p style="font-family:var(--font-mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:rgba(244,236,220,.55); margin-top:var(--space-md)">Horaires susceptibles d'évoluer — événements annoncés sur Instagram.</p>
+      <p class="fineprint">Horaires susceptibles d'évoluer — événements annoncés sur Instagram.</p>
     </div>
   </div>
 </section>
 
 <!-- MAP -->
-<section style="padding:0">
+<section class="section flush">
   <div class="map" aria-label="Carte — HORACE">
     <div class="grid-lines"></div>
     <div class="ribbon"></div>
@@ -144,7 +84,7 @@
 <section class="section tint">
   <div class="wrap">
     <div class="sec-head">
-      <div><div class="eyebrow">Chapitre II — Accès</div><h2 style="color:var(--cream)">Comment <em>venir.</em></h2></div>
+      <div><div class="eyebrow">Chapitre II — Accès</div><h2>Comment <em>venir.</em></h2></div>
       <div class="right"><p>Tram, vélo, voiture, à pied. Bordeaux centre est piétonnier — le mode le plus pratique reste le tram ou les chaussures.</p></div>
     </div>
   </div>
@@ -168,25 +108,25 @@
     <div class="contact-card">
       <div class="lab">— Téléphone</div>
       <h4>Nous appeler</h4>
-      <p style="color:var(--text-muted); margin-bottom:var(--space-sm); font-size:.92rem">Privatisations, allergènes urgents, demandes spéciales.</p>
+      <p>Privatisations, allergènes urgents, demandes spéciales.</p>
       <a href="tel:+33556900193">05 56 90 01 93</a>
     </div>
     <div class="contact-card">
       <div class="lab">— Email</div>
       <h4>Pour toute demande</h4>
-      <p style="color:var(--text-muted); margin-bottom:var(--space-sm); font-size:.92rem">Privatisations, presse, partenariats, allergènes spécifiques.</p>
+      <p>Privatisations, presse, partenariats, allergènes spécifiques.</p>
       <a href="mailto:bonjour@horace-cafe.fr">bonjour@horace-cafe.fr</a>
     </div>
     <div class="contact-card">
       <div class="lab">— Instagram</div>
       <h4>@horace.cafe</h4>
-      <p style="color:var(--text-muted); margin-bottom:var(--space-sm); font-size:.92rem">Stories quotidiennes, plats du jour, brunchs.</p>
+      <p>Stories quotidiennes, plats du jour, brunchs.</p>
       <a href="https://instagram.com/horace.cafe">Suivre · 12.6k abonnés</a>
     </div>
     <div class="contact-card">
       <div class="lab">— Privatisations</div>
       <h4>Page dédiée</h4>
-      <p style="color:var(--text-muted); margin-bottom:var(--space-sm); font-size:.92rem">Cocktail, dîner, brunch privé, anniversaire, séminaire.</p>
+      <p>Cocktail, dîner, brunch privé, anniversaire, séminaire.</p>
       <a href="evenements.html#privatisation">Voir privatisations →</a>
     </div>
   </div>
@@ -196,7 +136,7 @@
 <section class="section" id="faq">
   <div class="wrap">
     <div class="sec-head">
-      <div><div class="eyebrow">Chapitre IV — Questions</div><h2 style="color:var(--cream)">Bon à <em>savoir.</em></h2></div>
+      <div><div class="eyebrow">Chapitre IV — Questions</div><h2>Bon à <em>savoir.</em></h2></div>
       <div class="right"><p>Questions fréquentes — groupes, enfants, animaux, take-away, paiement, allergènes, réservations.</p></div>
     </div>
   </div>
@@ -215,7 +155,7 @@
 <footer class="foot">
   <div class="wrap">
     <div class="foot-grid">
-      <div class="foot-brand"><div class="bm">HORACE</div><div class="tagline">café · cuisine · canons</div><p style="margin-top:var(--space-md); max-width:32ch">Bistro contemporain à Bordeaux.</p></div>
+      <div class="foot-brand"><div class="bm">HORACE</div><div class="tagline">café · cuisine · canons</div><p>Bistro contemporain à Bordeaux.</p></div>
       <div><h5>Pages</h5><a href="index.html">Accueil</a><br><a href="carte.html">Carte</a><br><a href="evenements.html">Événements</a><br><a href="infos.html">Infos</a></div>
       <div><h5>Suivre</h5><a href="https://instagram.com/horace.cafe">Instagram</a><br><a href="https://facebook.com/horace.cafe">Facebook</a><br><a href="mailto:bonjour@horace-cafe.fr">bonjour@horace-cafe.fr</a></div>
       <div><h5>Adresse</h5>40, r. Poquelin Molière<br>33000 Bordeaux<br><a href="tel:+33556900193">05 56 90 01 93</a><br>Pas de réservations</div>
