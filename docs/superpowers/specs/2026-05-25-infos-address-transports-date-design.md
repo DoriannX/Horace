@@ -13,18 +13,20 @@ Ticket de **validation** : confirmer adresse, transports et date d'ouverture aff
 | Donnée | Site actuel | Réel (client) | Verdict |
 |--------|-------------|---------------|---------|
 | Adresse | `40 rue Poquelin Molière, 33000 Bordeaux` | idem | ✅ correct, aucune modif |
-| Ouverture (eyebrow) | `index.html:433` « depuis 2019 » | 31 août 2017 | 🔴 faux |
-| Ouverture (intro) | `index.html:470` « Sept ans déjà » | 31 août 2017 | 🔴 faux |
-| Transports | `index.html:658`, `infos.html:151-154` | — | ⚠️ à vérifier |
+| Ouverture (eyebrow) | `index.html:41` « depuis 2019 » | 31 août 2017 | 🔴 faux |
+| Ouverture (intro) | `index.html:66` « Sept ans déjà » | 31 août 2017 | 🔴 faux |
+| Transports | `index.html:254`, `infos.html:92-95` | — | ⚠️ à vérifier |
 
-Hits « ans » / « anniversaire » **hors sujet** (ne pas toucher) : `evenements.html:229` (témoignage client « 40 ans, comptoir privatisé »), `infos.html:182` (type d'évènement dans une liste).
+Hits « ans » / « anniversaire » **hors sujet** (ne pas toucher) : `evenements.html:174` (témoignage client « 40 ans, comptoir privatisé »), `infos.html:129` (type d'évènement dans une liste).
+
+> ⚠️ **Numéros de ligne** : ceux de l'issue (`index.html` 433/470/658, `infos.html` 151-154) sont **périmés** — le CSS inline a été migré vers `styles.css` (#6/#37), décalant le contenu vers le haut. Lignes réelles vérifiées ce jour : `index.html` **41 / 66 / 254**, `infos.html` **92-95** (+ intro 45, 52). Les éditions ci-dessous ciblent des chaînes uniques, donc indépendantes du numéro de ligne.
 
 ## Décision
 
 ### 1. Date d'ouverture → ancrer 2017, formulation durable
 
-- `index.html:433` : « depuis 2019 » → « **depuis 2017** » (année fixe = déjà durable).
-- `index.html:470` : « Sept ans déjà. » → « **Depuis 2017.** »
+- `index.html:41` : « depuis 2019 » → « **depuis 2017** » (année fixe = déjà durable).
+- `index.html:66` : « Sept ans déjà. » → « **Depuis 2017.** »
 
 Choix « depuis 2017 » plutôt que « Huit ans déjà » : évite la maintenance annuelle — un compteur d'années en dur redeviendrait faux à chaque anniversaire (9 ans dès août 2026). Les deux lignes ancrent la même année → cohérence.
 
@@ -40,15 +42,15 @@ Approche calquée sur le précédent #5 : ce qui est vérifiable en ligne est v�
 
 | Ligne | Avant | Après |
 |-------|-------|-------|
-| 433 | `…Bistro contemporain · depuis 2019` | `…Bistro contemporain · depuis 2017` |
-| 470 | `<p>Sept ans déjà. Une équipe…` | `<p>Depuis 2017. Une équipe…` |
+| 41 | `…Bistro contemporain · depuis 2019` | `…Bistro contemporain · depuis 2017` |
+| 66 | `<p>Sept ans déjà. Une équipe…` | `<p>Depuis 2017. Une équipe…` |
 
-(Le reste de la phrase 470 — « Une équipe qui vient du Black List… » — est inchangé.)
+(Le reste de la phrase ligne 66 — « Une équipe qui vient du Black List… » — est inchangé.)
 
 **Ne pas toucher :**
 - Adresse (présente dans 4 fichiers) — déjà correcte.
-- Copie transports `index.html:658`, `infos.html:151-154` — aucun fait faux trouvé (cf. table ci-dessous) ; temps de marche conservés.
-- `evenements.html:229`, `infos.html:182` — hors sujet.
+- Copie transports `index.html:254`, `infos.html:92-95` — aucun fait faux trouvé (cf. table ci-dessous) ; temps de marche conservés.
+- `evenements.html:174`, `infos.html:129` — hors sujet.
 
 ## Vérification transports (web, 2026-05-25)
 
@@ -65,14 +67,14 @@ Approche calquée sur le précédent #5 : ce qui est vérifiable en ligne est v�
 
 ### 🔴 Incohérence interne à trancher (client)
 
-`infos.html:151` annonce « Quinconces · **6 min** » (marche vers l'arrêt) tandis que `infos.html:154` annonce « Depuis Quinconces : **3 min** » — même lieu, deux temps. Les deux sont des temps de marche non vérifiés → laissés « à confirmer », à réconcilier sur le terrain. **Pas de valeur inventée ici.**
+`infos.html:92` annonce « Quinconces · **6 min** » (marche vers l'arrêt), alors que **deux** autres mentions donnent **3 min** pour le même lieu : `infos.html:95` (« Depuis Quinconces : 3 min ») et `infos.html:45` (intro : « à 3 min des Quinconces »). Le « 6 min » est donc l'unique aberrant sur trois mentions. Tous sont des temps de marche non vérifiés → laissés « à confirmer », à réconcilier sur le terrain (le « 3 min » domine mais reste à valider). **Pas de valeur inventée ici.**
 
 ## Vérification (critères d'acceptation)
 
 ```
 grep -nE "2019|[Ss]ept ans" *.html   # → vide (plus aucune trace)
-grep -n  "depuis 2017"  index.html   # → ligne 433
-grep -n  "Depuis 2017"  index.html   # → ligne 470
+grep -n  "depuis 2017"  index.html   # → ligne 41
+grep -n  "Depuis 2017"  index.html   # → ligne 66
 ```
 
 - Date d'ouverture = 2017 partout, aucune mention « 2019 » ni « Sept ans ».

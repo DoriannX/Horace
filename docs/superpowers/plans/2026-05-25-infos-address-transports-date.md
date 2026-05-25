@@ -15,7 +15,9 @@
 ### Task 1: Corriger la date d'ouverture → 2017 (`index.html`)
 
 **Files:**
-- Modify: `index.html` (ligne 433 eyebrow, ligne 470 intro)
+- Modify: `index.html` (ligne 41 eyebrow, ligne 66 intro)
+
+> ⚠️ Les numéros de ligne de l'issue (433/470/658) sont périmés (CSS migré vers `styles.css`, #6/#37). Lignes réelles : `index.html` 41/66/254, `infos.html` 92-95. Les étapes ciblent des chaînes uniques → indépendantes du numéro de ligne.
 
 - [ ] **Step 1: Baseline — confirmer l'état faux actuel**
 
@@ -25,11 +27,11 @@ grep -nE "depuis 2019|Sept ans déjà" index.html
 ```
 Expected (2 lignes, l'état à corriger) :
 ```
-433:      <div class="eyebrow"><span class="dot"></span>Bordeaux · Bistro contemporain · depuis 2019</div>
-470:        <p>Sept ans déjà. Une équipe qui vient du Black List, exigeante sur le grain, plus encore sur l'assiette. Une carte qui change quand le marché change.</p>
+41:      <div class="eyebrow"><span class="dot"></span>Bordeaux · Bistro contemporain · depuis 2019</div>
+66:        <p>Sept ans déjà. Une équipe qui vient du Black List, exigeante sur le grain, plus encore sur l'assiette. Une carte qui change quand le marché change.</p>
 ```
 
-- [ ] **Step 2: Éditer la ligne 433 (eyebrow)**
+- [ ] **Step 2: Éditer la ligne 41 (eyebrow)**
 
 Remplacer exactement :
 ```
@@ -40,7 +42,7 @@ par :
 Bordeaux · Bistro contemporain · depuis 2017
 ```
 
-- [ ] **Step 3: Éditer la ligne 470 (intro)**
+- [ ] **Step 3: Éditer la ligne 66 (intro)**
 
 Remplacer exactement :
 ```
@@ -66,8 +68,8 @@ grep -nE "depuis 2017|Depuis 2017" index.html
 ```
 Expected (2 lignes) :
 ```
-433:      <div class="eyebrow"><span class="dot"></span>Bordeaux · Bistro contemporain · depuis 2017</div>
-470:        <p>Depuis 2017. Une équipe qui vient du Black List, exigeante sur le grain, plus encore sur l'assiette. Une carte qui change quand le marché change.</p>
+41:      <div class="eyebrow"><span class="dot"></span>Bordeaux · Bistro contemporain · depuis 2017</div>
+66:        <p>Depuis 2017. Une équipe qui vient du Black List, exigeante sur le grain, plus encore sur l'assiette. Une carte qui change quand le marché change.</p>
 ```
 
 - [ ] **Step 5: Vérification visuelle (navigateur)**
@@ -94,8 +96,8 @@ git commit -m "fix: correct opening date to 2017 in hero (#18)"
 
 Via `gh issue edit 18 --repo DoriannX/Horace --body-file <fichier>` (récupérer le corps avec `gh issue view 18 --json body`), cocher :
 - [x] Corriger date d'ouverture
-- [x] `index.html:433` : depuis 2019 → depuis 2017
-- [x] `index.html:470` : Sept ans déjà → reformulé (« Depuis 2017 »)
+- [x] `index.html:41` (issue : 433) : depuis 2019 → depuis 2017
+- [x] `index.html:66` (issue : 470) : Sept ans déjà → reformulé (« Depuis 2017 »)
 - [x] Adresse confirmée → utilisable #27 / #25
 
 Laisser **décochées** (action terrain client) : les cases « Vérifier transports avec Google Maps » (temps de marche réels, arceaux vélo) et « Reste à valider ».
@@ -104,9 +106,9 @@ Laisser **décochées** (action terrain client) : les cases « Vérifier transpo
 
 ```
 gh issue comment 18 --repo DoriannX/Horace --body-file - <<'EOF'
-✅ Date d'ouverture corrigée → 2017 (`index.html:433` « depuis 2017 », `:470` « Depuis 2017 », formulation durable). Vérif : `grep -nE "2019|[Ss]ept ans" *.html` → vide.
+✅ Date d'ouverture corrigée → 2017 (`index.html:41` « depuis 2017 », `:66` « Depuis 2017 », formulation durable). Vérif : `grep -nE "2019|[Ss]ept ans" *.html` → vide.
 
-Transports : faits publics vérifiés web (tram B/C, parkings Mériadeck/Tourny, VCub = réels). Restent **à confirmer terrain** : temps de marche (4/6 min, 500 m, 3/7 min), incohérence Quinconces 6 min (`infos.html:151`) vs 3 min (`:154`), présence arceaux vélo.
+Transports : faits publics vérifiés web (tram B/C, parkings Mériadeck/Tourny, VCub = réels). Restent **à confirmer terrain** : temps de marche (4/6 min, 500 m, 3/7 min), incohérence Quinconces 6 min (`infos.html:92`) vs 3 min (`:95`, et intro `:45`), présence arceaux vélo.
 
 Issue laissée **ouverte** : la validation terrain transports reste due côté client.
 EOF
@@ -120,6 +122,6 @@ La partie transports reste provisoire (validation terrain client) → laisser l'
 
 ## Hors scope (rappel spec)
 
-- Copie transports `index.html:658`, `infos.html:151-154` : pas de modif (faits corrects, temps non vérifiables en ligne).
+- Copie transports `index.html:254`, `infos.html:92-95` : pas de modif (faits corrects, temps non vérifiables en ligne).
 - #27 (JSON-LD `foundingDate 2017-08-31` + `address`), #25 (vraie carte Google) : issues séparées.
 - Réconciliation Quinconces 6/3 min et ajout Gambetta : décision client.
