@@ -159,18 +159,6 @@ h1,h2,h3,h4,h5{font-family:var(--font-display); font-weight:500; margin:0; lette
   color:var(--cream); opacity:.85; max-width:32em; margin:0 auto var(--space-lg);
 }
 .hero-cta{display:flex; gap:var(--space-md); flex-wrap:wrap; align-items:center; justify-content:center}
-.hero-right{display:none}
-.hero-info{
-  background:rgba(15,26,48,.55); backdrop-filter:blur(8px);
-  padding:var(--space-md) var(--space-lg);
-  border:1px solid rgba(244,236,220,.18);
-  border-radius:var(--radius-sm);
-  font-family:var(--font-mono); font-size:11px; letter-spacing:.12em;
-  text-transform:uppercase; color:var(--cream); line-height:2;
-  min-width:260px;
-}
-.hero-info b{display:block; font-family:var(--font-display); font-style:italic; font-weight:500; font-size:17px; letter-spacing:.01em; text-transform:none; color:var(--cream); margin-top:2px; opacity:.92}
-.hero-info hr{border:none; border-top:1px solid rgba(244,236,220,.15); margin:10px 0}
 
 /* floating red ball — homage to the facade signature */
 .ballon{
@@ -324,6 +312,9 @@ h1,h2,h3,h4,h5{font-family:var(--font-display); font-weight:500; margin:0; lette
 .section.cream .hrs-row{border-bottom-color:rgba(27,40,69,.18)}
 .section.cream .hrs-row b{color:var(--navy)}
 .section.cream .hrs-row em{color:var(--text-muted)}
+
+.infos-l .addr-title{font-size:1.875rem; margin-bottom:var(--space-md)}
+.infos-l .addr-note{margin:0 0 var(--space-md); color:var(--text); max-width:32em}
 
 /* ─── CARTE ─── */
 /* sticky anchor bar */
