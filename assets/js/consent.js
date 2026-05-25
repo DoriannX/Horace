@@ -1,0 +1,30 @@
+/* Horace — consent (Tarteaucitron v1.32.0, vendored at assets/vendor/tarteaucitron/) */
+window.tarteaucitronForceLanguage = "fr";
+
+tarteaucitron.init({
+  privacyUrl: "mentions.html#cookies",   // page lands with issue #7
+  bodyPosition: "bottom",
+  hashtag: "#tarteaucitron",
+  cookieName: "tarteaucitron",
+  orientation: "bottom",
+  groupServices: false,
+  showAlertSmall: false,                 // use the full banner, not the small corner alert
+  cookieslist: true,                     // list cookies inside the panel
+  closePopup: false,
+  showIcon: false,                       // footer "Gérer les cookies" is the re-open entry (later task)
+  adblocker: false,
+  DenyAllCta: true,                      // "Tout refuser"
+  AcceptAllCta: true,                    // "Tout accepter"
+  highPrivacy: true,                     // nothing loads before an explicit choice
+  handleBrowserDNTRequest: false,
+  removeCredit: true,
+  moreInfoLink: true,
+  useExternalCss: true,                  // we theme it in styles.css (later task)
+  useExternalJs: false,
+  mandatory: true,
+  mandatoryCta: true
+});
+
+/* Services registered in later tasks (T3 adds googlemapsembed). */
+
+/* Footer "Gérer les cookies" link → reopen the panel (all pages). Added in T4. */
