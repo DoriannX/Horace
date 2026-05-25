@@ -25,6 +25,7 @@ tarteaucitron.init({
   mandatoryCta: true
 });
 
-/* Services registered in later tasks (T3 adds googlemapsembed). */
+/* Google Maps embed (infos.html, div.googlemapsembed) — requires consent */
+(tarteaucitron.job = tarteaucitron.job || []).push("googlemapsembed");
 
 /* Footer "Gérer les cookies" link → reopen the panel (all pages). Added in T4. */
