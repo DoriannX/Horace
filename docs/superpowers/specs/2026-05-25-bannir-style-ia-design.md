@@ -33,7 +33,7 @@ Réécrire les textes des 4 pages pour qu'ils sonnent humains et oraux, **sans m
 | **R1** | **Em-dash `—` — purge totale.** *Connecteur de proposition en prose* → virgule, point ou parenthèses selon le contexte. *Séparateur de design* (eyebrows `Chapitre N — X`, footer `© … — …`, `<title>`, `aria-label`) → middot `·` (déjà le séparateur maison). *Label décoratif de tête* (`— Email`, `— Horaires`) → tiret de tête retiré. *Cellule prix* `—` → `·`. *Chaînes de maquette JS/mono* → `·` ou ponctuation. Cible : aucun `—` visible. |
 | **R2** | **En-dash `–`** — conservé pour les plages numériques / horaires (`18h–22h`, `19h–minuit`, `15–20`). Aucune action. |
 | **R3** | **Points-virgules** — aucun en prose actuellement. Ne pas en introduire dans les réécritures. |
-| **R4** | **Voix** — casser les parallélismes triples rigides et les énumérations introduites par deux-points. Varier les longueurs de phrase, fragments autorisés. **Tous les faits préservés.** |
+| **R4** | **Voix** — casser les parallélismes triples rigides, les énumérations introduites par deux-points et les listes artificielles à 3 éléments (ex. la meta description). Varier les longueurs de phrase, fragments autorisés. **Tous les faits préservés** (et les mots-clés SEO de la meta conservés). |
 | **R5** | **Adjectifs galvaudés** (`chaleureux`, `au top`, `impeccable`…) — remplacés par un détail concret dans les passages réécrits. |
 | **R6** | **Guillemets** — `« … »` pour les citations littérales en prose (déjà le cas dans `carte.html`). Les pull-quotes décoratifs (générés en CSS `::before/::after`) restent inchangés : élément typographique, pas de la prose. Espace insécable léger dans `«&nbsp;… »` et avant `: ? !` sur les lignes réécrites — sans sur-emploi (le sur-emploi de nbsp est lui-même un marqueur). |
 | **R7** | **Typo** — `mirroir` → `miroir` (`index.html`, section Carnet). |
@@ -63,7 +63,7 @@ Réécrire les textes des 4 pages pour qu'ils sonnent humains et oraux, **sans m
 
 Em-dash visibles à traiter, par fichier (les commentaires CSS/HTML conservant `—` sont exclus). `P` = prose → ponctuation, `S` = séparateur → `·`, `L` = label → tiret retiré, `V` = réécriture de voix (R4/R8).
 
-**index.html :** `<title>` (S) · hero `Pas de réservations — on garde…` (P) · `Chapitre II/III/IV/V — …` ×4 eyebrows (S) · `Toute la carte — … — est sur…` (P, parenthèses) · mono `18.05.2026 — la carte bouge` (P) · mono `…lancements — on a déjà accueilli…` (P) · Carnet `…ici — pas un mirroir…` (P + R7) · `module de réservation — on travaille…` (P) · adresse `Molière — 33000 Bordeaux` (S) · footer `© 2026 — café…` (S) · intro double-triade (V) · intro deux-points (V).
+**index.html :** `<title>` (S) · `<meta description>` liste 3 items → voix (V, mots-clés SEO conservés) · hero `Pas de réservations — on garde…` (P) · `Chapitre II/III/IV/V — …` ×4 eyebrows (S) · `Toute la carte — … — est sur…` (P, parenthèses) · mono `18.05.2026 — la carte bouge` (P) · mono `…lancements — on a déjà accueilli…` (P) · Carnet `…ici — pas un mirroir…` (P + R7) · `module de réservation — on travaille…` (P) · adresse `Molière — 33000 Bordeaux` (S) · footer `© 2026 — café…` (S) · intro double-triade (V) · intro deux-points (V).
 
 **carte.html :** `<title>` (S) · brunch `dimanche — arriver tôt` (P) · entrée `marché — demandez en salle` (P) · cave `Loire — vif, salin, droit` (P) · prix cell `—` (→ `·`) · footer `© 2026 — café…` (S).
 
