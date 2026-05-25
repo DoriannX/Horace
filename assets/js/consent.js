@@ -19,7 +19,7 @@ tarteaucitron.init({
   handleBrowserDNTRequest: false,
   removeCredit: true,
   moreInfoLink: true,
-  useExternalCss: true,                  // we theme it in styles.css (later task)
+  useExternalCss: false,                 // lib injects its base CSS (layout); we override colors in styles.css
   useExternalJs: false,
   mandatory: true,
   mandatoryCta: true

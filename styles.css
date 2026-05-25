@@ -490,12 +490,20 @@ h1,h2,h3,h4,h5{font-family:var(--font-display); font-weight:500; margin:0; lette
 /* standalone display-italic note (seating/availability) */
 .resa-note{font-family:var(--font-display); font-style:italic; color:var(--cream); font-size:1.05rem}
 
-/* CONSENT (tarteaucitron) — themed to navy/cream/red, useExternalCss:true */
+/* CONSENT (tarteaucitron) — navy/cream/red. Lib injects base CSS (useExternalCss:false); these override colors. */
 #tarteaucitronRoot *{font-family:var(--font-body)}
+/* surfaces: banner, panel, service rows, save row, inline detail */
 #tarteaucitronAlertBig,
 #tarteaucitron,
 #tarteaucitron .tarteaucitronBorder,
-#tarteaucitronServices{background:var(--navy-deep) !important; color:var(--cream) !important}
+#tarteaucitronServices,
+#tarteaucitronRoot #tarteaucitronSave,
+#tarteaucitron #tarteaucitronServices .tarteaucitronLine,
+#tarteaucitron #tarteaucitronServices .tarteaucitronMainLine,
+#tarteaucitron #tarteaucitronServices .tarteaucitronTitle + [id^="tarteaucitronDetails"]{background:var(--navy-deep) !important; color:var(--cream) !important}
+#tarteaucitron #tarteaucitronServices .tarteaucitronLine{border-bottom:1px solid rgba(244,236,220,.12) !important}
+#tarteaucitron #tarteaucitronServices .tarteaucitronLine:hover,
+#tarteaucitron #tarteaucitronServices .tarteaucitronMainLine:hover{background:var(--navy-soft) !important}
 #tarteaucitronAlertBig{box-shadow:0 -8px 32px rgba(0,0,0,.4)}
 #tarteaucitronRoot #tarteaucitronAlertBig #tarteaucitronDisclaimerAlert,
 #tarteaucitronRoot #tarteaucitronAlertBig #tarteaucitronDisclaimerAlert *{color:var(--cream) !important}
@@ -505,10 +513,13 @@ h1,h2,h3,h4,h5{font-family:var(--font-display); font-weight:500; margin:0; lette
 #tarteaucitronRoot #tarteaucitronAlertBig #tarteaucitronPersonalize2,
 .tarteaucitronAllow{background:var(--red) !important; border-color:var(--red) !important; color:var(--cream) !important}
 #tarteaucitronPersonalize2:hover,.tarteaucitronAllow:hover{background:var(--red-dark) !important}
-/* refuse / customize = cream outline on navy */
+/* refuse / customize / close-alert = cream outline on navy */
 #tarteaucitronAllDenied2,
 #tarteaucitronCloseAlert,
 .tarteaucitronDeny{background:transparent !important; border:1.5px solid rgba(244,236,220,.5) !important; color:var(--cream) !important}
-#tarteaucitronAllDenied2:hover,.tarteaucitronDeny:hover{border-color:var(--cream) !important; background:rgba(244,236,220,.06) !important}
+#tarteaucitronAllDenied2:hover,#tarteaucitronCloseAlert:hover,.tarteaucitronDeny:hover{border-color:var(--cream) !important; background:rgba(244,236,220,.06) !important}
+/* close (X) + privacy/more-info link (was yellow/black) */
+#tarteaucitronClosePanel{background:var(--navy) !important; color:var(--cream) !important}
+#tarteaucitronPrivacyUrl{background:transparent !important; color:var(--cream) !important; text-decoration:underline}
 /* monospace small-caps labels, matching .foot-bottom */
 #tarteaucitron .tarteaucitronName .tarteaucitronH2,#tarteaucitronServices .tarteaucitronTitle button{font-family:var(--font-mono)}
