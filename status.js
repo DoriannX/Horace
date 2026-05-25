@@ -53,6 +53,27 @@ function statusText(t = nowParis()) {
   return { open, text: open ? `Ouvert · ${t.hhmm}` : `Fermé · ouvre ${nextOpeningLabel(t.day, t.minutes)}` };
 }
 
+// Adaptateur DOM (fin, non testé en Node — vérifié au navigateur).
+function render() {
+  const els = document.querySelectorAll('[data-status]');
+  if (!els.length) return;
+  const { open, text } = statusText();
+  els.forEach(el => {
+    el.classList.toggle('is-open', open);
+    el.classList.toggle('is-closed', !open);
+    const label = el.querySelector('.open-dot__text');
+    if (label) label.textContent = text;
+  });
+}
+
+// Boot navigateur uniquement (ignoré quand chargé via require() en Node).
+if (typeof document !== 'undefined') {
+  render();
+  setInterval(render, 30_000);                  // horloge ≤ 1 min
+  document.addEventListener('visibilitychange', // corrige l'horloge figée après veille / changement d'onglet
+    () => { if (!document.hidden) render(); });
+}
+
 // Export pour les tests Node (typeof module indéfini en navigateur → ignoré).
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { HORAIRES, toMin, minToHHMM, fmtTime, nowParis, nextOpeningLabel, statusText };
