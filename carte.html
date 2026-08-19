@@ -70,7 +70,7 @@
   </div>
   <div class="end">
     <span class="open-dot"><span>Ouvert · 14h22</span></span>
-    <button class="burger" aria-label="Menu" onclick="document.getElementById('links').classList.toggle('open')">
+    <button class="burger" type="button" aria-expanded="false" aria-controls="links" aria-label="Ouvrir le menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
     </button>
   </div>
@@ -212,10 +212,8 @@
   </div>
 </footer>
 
+<script src="nav.js" defer></script>
 <script>
-document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>{
-  document.getElementById('links').classList.remove('open');
-}));
 const sections=['brunch','entrees','plats','desserts','boissons','cave'];
 const aLinks=document.querySelectorAll('.anchor a');
 window.addEventListener('scroll',()=>{
