@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Page introuvable — HORACE · Bordeaux</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Cette page n'existe pas — retournez à la carte, aux événements ou à l'accueil de HORACE.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.page-404 .page-hero-inner{max-width:40rem}
+.page-404 .page-list{
+  display:flex; flex-wrap:wrap; gap:12px 20px;
+  margin-top:var(--space-lg); padding:0; list-style:none;
+}
+.page-404 .page-list a{
+  font:500 12px/1 var(--font-body); letter-spacing:.14em; text-transform:uppercase;
+  color:var(--cream); opacity:.75; border-bottom:1.5px solid transparent; padding:6px 0;
+}
+.page-404 .page-list a:hover{opacity:1; border-bottom-color:var(--red)}
+</style>
+</head>
+<body>
+
+<nav class="nav solid">
+  <a class="bm" href="index.html" aria-label="HORACE">HORACE</a>
+  <div class="links" id="links">
+    <a href="carte.html">Carte</a>
+    <a href="evenements.html">Événements</a>
+    <a href="infos.html">Infos</a>
+  </div>
+  <div class="end">
+    <span class="open-dot"><span>Ouvert · 14h22</span></span>
+    <button class="burger" aria-label="Menu" onclick="document.getElementById('links').classList.toggle('open')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main id="main" class="page-404" tabindex="-1">
+  <section class="page-hero">
+    <div class="bg" aria-hidden="true"></div>
+    <div class="page-hero-inner">
+      <div class="eyebrow"><span class="dot"></span>Erreur 404</div>
+      <h1>On ne trouve pas la page que tu cherches.</h1>
+      <p class="lede">Mais le café est toujours là. La cuisine aussi.</p>
+      <div style="display:flex; gap:var(--space-md); margin-top:var(--space-md); flex-wrap:wrap">
+        <a class="btn btn-primary" href="carte.html">Voir la carte</a>
+        <a class="btn btn-line" href="index.html">Retour accueil</a>
+      </div>
+      <ul class="page-list" aria-label="Pages du site">
+        <li><a href="carte.html">Carte</a></li>
+        <li><a href="evenements.html">Événements</a></li>
+        <li><a href="infos.html">Infos</a></li>
+        <li><a href="infos.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand"><div class="bm">HORACE</div><div class="tagline">café · cuisine · canons</div><p style="margin-top:var(--space-md); max-width:32ch">Bistro contemporain à Bordeaux.</p></div>
+      <div><h5>Pages</h5><a href="index.html">Accueil</a><br><a href="carte.html">Carte</a><br><a href="evenements.html">Événements</a><br><a href="infos.html">Infos</a></div>
+      <div><h5>Suivre</h5><a href="https://instagram.com/horace.cafe">Instagram</a><br><a href="https://facebook.com/horace.cafe">Facebook</a><br><a href="mailto:bonjour@horace-cafe.fr">bonjour@horace-cafe.fr</a></div>
+      <div><h5>Adresse</h5>40, r. Poquelin Molière<br>33000 Bordeaux<br>Pas de réservations</div>
+    </div>
+    <div class="foot-bottom"><span>© HORACE 2026</span><span>Mentions légales</span></div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('links').classList.remove('open')));
+</script>
+</body>
+</html>
